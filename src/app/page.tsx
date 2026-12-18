@@ -3,6 +3,7 @@ import BrandRail from "@/components/BrandRail";
 import Develop from "@/components/Develop";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import PictureWall from "@/components/PictureWall";
 import PosterFan from "@/components/PosterFan";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
       <Hero />
       <main id="main" className="relative z-10">
         <BrandRail />
+        <PictureWall />
         <Develop />
         <PosterFan />
       </main>

@@ -7,7 +7,6 @@ import type { Colour } from "./palette";
 export const site = {
   name: "Vishal",
   role: "Photo editor and graphic designer",
-  intro: "I take raw photos to finished campaign images for food, jewellery and fashion brands, then design the posters and posts they end up in.",
   services: ["Photo retouching", "Backdrops and composites", "Product colour matching", "Posters and social posts"],
   email: "ponnafunny@gmail.com",
   phone: "70756 28701",
@@ -46,6 +45,8 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
 export const posters = shots.posters;
+export const wall = shots.wall;
+export const archive = shots.archive;
 export const valentine = shots.valentine;
 
 export const pairGroups = ["New worlds", "Portraits and jewellery", "Skies and places", "Food and drink"] as const;
@@ -105,13 +106,13 @@ export const reframed: (Sizes & { id: string; title: string; note: string; proje
   { id: "underwater", title: "The same ring, under water", note: "The same raw photo again, this time lying among stones and shells.", project: undefined },
 ].map((r) => ({ ...r, ...sizes[r.id] }));
 
-/** Home page photos. Raw and edit must share the same framing. The panel takes the slide's colour. */
-export const heroSlides: { title: string; colour: Colour; raw: string; edit: string; position: string; rest?: number }[] = [
-  { title: "Rooftop to seaside", colour: "navy", raw: "/work/pairs/holiday-raw.webp", edit: "/work/pairs/holiday-edit.webp", position: "50% 55%" },
-  { title: "Dinner in the dark", colour: "oxblood", raw: "/work/pairs/table-raw.webp", edit: "/work/pairs/table-edit.webp", position: "50% 60%" },
-  { title: "Studio shot to poster", colour: "burgundy", raw: "/work/reframed/chaos-raw.webp", edit: "/work/reframed/chaos-edit.webp", position: "50% 60%", rest: 16 },
-  { title: "Green against white", colour: "forest", raw: "/work/pairs/emerald-raw.webp", edit: "/work/pairs/emerald-edit.webp", position: "50% 50%" },
-  { title: "No more wires", colour: "slate", raw: "/work/pairs/tower-raw.webp", edit: "/work/pairs/tower-edit.webp", position: "50% 50%" },
+/** Full-screen home photos: /work/hero/<id>-wide.webp and -tall.webp */
+export const heroSlides = [
+  { id: "lights", title: "City lights, from a studio" },
+  { id: "underwater", title: "One ring, under water" },
+  { id: "swirl", title: "A swirl behind the print" },
+  { id: "charminar", title: "Charminar in red" },
+  { id: "holiday", title: "Rooftop to seaside" },
 ];
 
 export const recolour = {

@@ -3,103 +3,100 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { palette, swatch } from "@/lib/palette";
 import { heroSlides as slides, site } from "@/lib/site";
 import Nav from "./Nav";
 
-/** Where the divider settles: raw on the left of it, edit on the right. */
-const rest = (i: number) => slides[i].rest ?? 34;
+const src = (id: string, kind: "wide" | "tall") => `/work/hero/${id}-${kind}.webp`;
 
+/** One finished picture at a time, full screen. The next rises over it with a curved edge. */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const play = useRef<gsap.core.Timeline | null>(null);
-  // The outgoing photo stays underneath, with its divider where it was, while the next one covers it.
-  const [view, setView] = useState({ index: 0, prev: -1, prevX: 100 });
-  const [x, setX] = useState(rest(0));
-  const [cover, setCover] = useState(100);
+  const [view, setView] = useState({ index: 0, prev: -1 });
   const [playing, setPlaying] = useState(true);
-  const slide = slides[view.index];
-
-  const go = (i: number) => { if (i !== view.index) setView({ index: i, prev: view.index, prevX: x }); };
-  const hold = () => { play.current?.kill(); setCover(100); setPlaying(false); };
-
-  useGSAP(() => {
-    if (!matchMedia(MOTION_OK).matches) return;
-    const v = { cover: view.prev < 0 ? 100 : 0, x: 100 };
-    const draw = () => { setCover(v.cover); setX(v.x); };
-    draw();
-    play.current = gsap.timeline({ onUpdate: draw })
-      .to(v, { cover: 100, duration: view.prev < 0 ? 0.5 : 0.9, ease: "power3.inOut" })
-      .to(v, { x: rest(view.index), duration: 1.6, ease: "power3.inOut" }, "+=0.25");
-  }, { dependencies: [view.index], revertOnUpdate: true });
+  const go = (i: number) => { setPlaying(false); if (i !== view.index) setView({ index: i, prev: view.index }); };
 
   useEffect(() => {
     if (!playing || !matchMedia(MOTION_OK).matches) return;
-    const id = setTimeout(() => setView({ index: (view.index + 1) % slides.length, prev: view.index, prevX: rest(view.index) }), 6500);
-    return () => clearTimeout(id);
-  }, [view.index, playing]);
+    // Holds its place while the page covers the hero.
+    const id = setInterval(() => { if (scrollY < innerHeight * 0.7 && !document.hidden) setView((v) => ({ index: (v.index + 1) % slides.length, prev: v.index })); }, 6000);
+    return () => clearInterval(id);
+  }, [playing, view.index]);
+
+  useGSAP(() => {
+    if (!matchMedia(MOTION_OK).matches) return;
+    const now = `[data-slide="${view.index}"]`, old = `[data-slide="${view.prev}"]`;
+    gsap.fromTo(`${now} [data-zoom]`, { scale: 1.22 }, { scale: 1.04, duration: 7.5, ease: "power2.out" });
+    if (view.prev < 0) return;
+    gsap.fromTo(now, { clipPath: "ellipse(70% 0% at 50% 100%)" }, { clipPath: "ellipse(130% 118% at 50% 100%)", duration: 1.5, ease: "power3.inOut", clearProps: "clipPath" });
+    gsap.fromTo(old, { yPercent: 0 }, { yPercent: -14, duration: 1.5, ease: "power3.inOut", clearProps: "transform" });
+    gsap.from("[data-title]", { yPercent: 110, duration: 0.8, delay: 0.7, ease: "expo.out" });
+  }, { dependencies: [view], scope: root, revertOnUpdate: true });
+
+  useGSAP((_, contextSafe) => {
+    const mm = gsap.matchMedia();
+    // The next section slides over while picture and words leave at different speeds.
+    mm.add(MOTION_OK, () => {
+      const scrollTrigger = { start: 0, end: () => innerHeight, scrub: true, invalidateOnRefresh: true };
+      gsap.to("[data-photos]", { yPercent: -14, ease: "none", scrollTrigger });
+      gsap.to("[data-copy]", { y: () => -innerHeight * 0.42, ease: "none", scrollTrigger });
+    });
+    // The picture leans towards the cursor.
+    mm.add(`(hover: hover) and ${MOTION_OK}`, () => {
+      const x = gsap.quickTo("[data-lean]", "xPercent", { duration: 1.4, ease: "power3.out" }), y = gsap.quickTo("[data-lean]", "yPercent", { duration: 1.4, ease: "power3.out" });
+      const move = contextSafe!((e: PointerEvent) => { x((0.5 - e.clientX / innerWidth) * 2.4); y((0.5 - e.clientY / innerHeight) * 2.4); });
+      addEventListener("pointermove", move);
+      return () => removeEventListener("pointermove", move);
+    });
+  }, { scope: root });
 
   return (
-    <header ref={root} className="text-ivory transition-colors duration-1000 lg:h-svh lg:min-h-[42rem]" style={swatch(slide.colour)}>
-      <Nav clear colour="ivory" />
-      <div className="grid h-full lg:grid-cols-[6fr_5fr] lg:grid-rows-[1fr_auto]">
-        <div className="gutter pb-8 pt-28 lg:self-center lg:pb-5 lg:pt-20">
-          <p data-intro className="mb-3 text-xl">Hi, I’m {site.name}</p>
-          <h1 className="display text-[clamp(3rem,6vw,7rem)] leading-[1.18] lg:text-[clamp(3rem,min(6vw,10.5svh),7rem)]">{site.role}</h1>
-          <p data-intro className="mt-7 max-w-[44ch] text-xl leading-snug">{site.intro}</p>
-          <div data-intro className="mt-6 flex flex-wrap gap-3">
-            <Link href="/work" className="bg-ivory px-7 py-4 text-espresso transition-colors hover:bg-camel">See the work</Link>
-            <a href={`mailto:${site.email}`} className="border border-ivory px-7 py-4 transition-colors hover:bg-ivory hover:text-espresso">Send me a photo</a>
-          </div>
+    <header ref={root} className="sticky top-0 h-svh min-h-[38rem] overflow-hidden bg-espresso text-ivory">
+      <div data-photos className="absolute inset-0 max-lg:portrait:bottom-[26%]">
+        <div data-lean className="absolute -inset-[2.5%]">
+          {slides.map((s, i) => (
+            <div key={s.id} data-slide={i} aria-hidden={i !== view.index} className="absolute inset-0 overflow-hidden" style={{ zIndex: i === view.index ? 2 : i === view.prev ? 1 : 0, visibility: i === view.index || i === view.prev ? "visible" : "hidden" }}>
+              <div data-zoom className="absolute inset-0">
+                <picture>
+                  <source media="(orientation: portrait)" srcSet={src(s.id, "tall")} />
+                  {/* Art-directed crops, already sized and compressed by the import script. */}
+                  <img src={src(s.id, "wide")} alt={s.title} fetchPriority={i ? "low" : "high"} className="h-full w-full object-cover" />
+                </picture>
+              </div>
+            </div>
+          ))}
         </div>
+      </div>
+      <div aria-hidden className="hero-veil pointer-events-none absolute inset-0" />
+      <Nav clear colour="ivory" />
 
-        <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="compare h-[68svh] lg:h-full" onPointerDown={hold}>
-            {slides.map((s, i) => {
-              const now = i === view.index, before = i === view.prev, at = now ? x : view.prevX;
-              return (
-                <div key={s.title} aria-hidden={!now} className="absolute inset-0" style={{ zIndex: now ? 2 : before ? 1 : 0, opacity: now || before ? 1 : 0, clipPath: now ? `inset(0 0 0 ${100 - cover}%)` : undefined }}>
-                  <Image src={s.edit} alt={`${s.title}, finished edit`} fill preload={i === 0} loading={i ? "eager" : undefined} sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" style={{ objectPosition: s.position }} draggable={false} />
-                  <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - at}% 0 0)` }}>
-                    <Image src={s.raw} alt={`${s.title}, raw photo`} fill preload={i === 0} loading={i ? "eager" : undefined} sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" style={{ objectPosition: s.position }} draggable={false} />
-                  </div>
-                  <span aria-hidden className="absolute inset-y-0 w-px bg-ivory" style={{ left: `${at}%` }} />
-                </div>
-              );
-            })}
-            <div aria-hidden className="hero-shade pointer-events-none absolute inset-0 z-[3]" />
-            <span aria-hidden className="pointer-events-none absolute top-1/2 z-[4] grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ivory text-espresso" style={{ left: `${x}%`, opacity: x > 96 ? 0 : 1 }}>
-              <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 1 1 6l5 5M16 1l5 5-5 5" /></svg>
-            </span>
-            <input type="range" min={0} max={100} step={0.5} value={x} onChange={(e) => { hold(); setX(+e.target.value); }} className="z-[5]" aria-label={`${slide.title}: slide between the raw photo and the finished edit`} />
+      <div data-copy className="gutter absolute inset-x-0 bottom-0 pb-7 lg:pb-9">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p data-intro className="display mb-1 text-[clamp(1.9rem,3.2vw,3.5rem)]">Hi, I’m {site.name}</p>
+            <h1 className="display text-[clamp(2.9rem,min(5.6vw,10svh),7rem)] leading-[1.16] lg:max-w-[9.5em]">{site.role}</h1>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] flex flex-wrap items-end justify-between gap-4 p-5 text-ivory lg:p-8">
-            <p>Raw to finished<br /><Link href="/retouching" className="underlink pointer-events-auto">{slide.title}</Link></p>
-            <div role="group" aria-label="Choose a photo" className="pointer-events-auto flex items-end gap-1.5">
+          <div data-intro className="shrink-0 lg:pb-4">
+            <p className="mb-3 overflow-hidden max-lg:hidden"><span data-title className="block">{slides[view.index].title}</span></p>
+            <div role="group" aria-label="Choose a picture" className="flex items-center gap-2">
               {slides.map((s, i) => (
-                <button key={s.title} type="button" aria-label={`Show ${s.title}`} aria-pressed={i === view.index} onClick={() => { go(i); setPlaying(false); }} className="group flex h-14 cursor-pointer items-end">
-                  <span className="block h-7 w-8 border border-ivory/80 transition-[height] duration-500 group-hover:h-10 group-aria-pressed:h-14" style={{ backgroundColor: palette[s.colour].hex }} />
+                <button key={s.id} type="button" aria-label={`Show ${s.title}`} aria-pressed={i === view.index} onClick={() => go(i)} className="relative h-14 w-11 cursor-pointer overflow-hidden opacity-70 outline-offset-2 outline-ivory transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline aria-pressed:outline-1 lg:h-[5.5rem] lg:w-16">
+                  <Image src={src(s.id, "tall")} alt="" fill sizes="64px" className="object-cover" />
                 </button>
               ))}
-              <button type="button" aria-label={playing ? "Pause photos" : "Play photos"} onClick={() => setPlaying(!playing)} className="grid h-11 w-11 cursor-pointer place-items-center hover:bg-ivory/20">
+              <button type="button" aria-label={playing ? "Pause pictures" : "Play pictures"} onClick={() => setPlaying(!playing)} className="grid h-11 w-11 cursor-pointer place-items-center hover:bg-ivory/20 motion-reduce:hidden">
                 <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden>{playing ? <path d="M1 0h4v16H1zM9 0h4v16H9z" /> : <path d="M1 0l13 8-13 8z" />}</svg>
               </button>
             </div>
           </div>
         </div>
 
-        <div data-intro className="gutter grid gap-x-8 gap-y-7 pb-12 pt-10 sm:grid-cols-2 lg:pb-9 lg:pt-0">
-          <div>
-            <h2 className="mb-1 opacity-80">What I do</h2>
-            <ul>{site.services.map((s) => <li key={s}>{s}</li>)}</ul>
-          </div>
-          <div>
-            <h2 className="mb-1 opacity-80">Call or write</h2>
-            <p className="firm text-[1.3rem] leading-relaxed">
-              <a href={site.phoneHref} className="underlink">{site.phone}</a><br />
-              <a href={`mailto:${site.email}`} className="underlink">{site.email}</a>
-            </p>
-          </div>
+        <div data-intro className="mt-6 flex flex-col gap-5 border-t border-ivory/40 pt-5 lg:mt-7 lg:flex-row lg:items-center lg:justify-between">
+          <ul aria-label="What I do" className="grid grid-cols-2 gap-x-6 gap-y-0.5 max-lg:text-base">{site.services.map((s) => <li key={s}>{s}</li>)}</ul>
+          <p className="firm flex flex-wrap gap-x-8 gap-y-1 text-[1.2rem] lg:text-[1.3rem]">
+            <a href={site.phoneHref} className="underlink">{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="underlink">{site.email}</a>
+          </p>
+          <Link href="/work" className="bg-ivory px-7 py-4 text-center text-espresso transition-colors hover:bg-camel">See the work</Link>
         </div>
       </div>
     </header>
