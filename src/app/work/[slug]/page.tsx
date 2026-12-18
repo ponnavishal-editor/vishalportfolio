@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
         </header>
         <main id="main" className="overflow-clip px-3 pb-28 pt-3 lg:px-6 lg:pb-44 lg:pt-28">
-          <DriftColumns shots={rest} alts={rest.map((_, n) => `${p.title}, image ${n + 2} of ${p.shots.length}`)} />
+          <DriftColumns level="all" shots={rest} alts={rest.map((_, n) => `${p.title}, image ${n + 2} of ${p.shots.length}`)} />
           {before.length + rebuilt.length > 0 && (
             <section className="pt-28 lg:pt-44">
               <h2 className="display mb-10 text-[clamp(2.75rem,7vw,7rem)] lg:mb-16">Before the edit</h2>

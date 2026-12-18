@@ -19,7 +19,7 @@ export default function DesignPage() {
       <main id="main">
         <section className="overflow-clip bg-navy px-3 pb-20 pt-28 text-ivory lg:px-6 lg:pb-28 lg:pt-32">
           <h1 className="display mb-10 px-2 text-[clamp(3.5rem,9.6vw,11rem)] lg:mb-12">Posters and posts</h1>
-          <DriftColumns columns={4} shots={designs.map((d) => d.shot)} alts={designs.map((d) => d.title)} level />
+          <DriftColumns columns={4} shots={designs.map((d) => d.shot)} alts={designs.map((d) => d.title)} level="last" />
         </section>
         <div data-parallax className="relative aspect-[16/9] overflow-hidden lg:aspect-[21/9]">
           <Image src={posters[10].src} alt="Home fitness web banner" fill sizes="100vw" className="object-cover" />
