@@ -17,7 +17,7 @@ export const site = {
 
 export type Shot = { src: string; width: number; height: number };
 export type Category = "Food" | "Jewellery" | "Fashion";
-export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[] };
+export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[]; columns?: 3 | 4 };
 
 const shots = manifest as unknown as Record<string, Shot[]>;
 
@@ -43,7 +43,7 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
   { slug: "bengaluru-bhavan", title: "Bengaluru Bhavan", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Dosas, idiyappam and curries in slatted sun. Greens kept deep, white plates kept white." },
   { slug: "dusk", title: "Dusk", category: "Food", colour: "camel", kind: "Launch campaign retouching", year: "2025 to 2026", summary: "Teasers for a place that hadn’t opened yet. Every frame is pushed towards the last hour of sun." },
   { slug: "modern-muse", title: "Modern Muse", category: "Fashion", colour: "slate", kind: "Fashion retouching", year: "2025", summary: "Studio sweeps extended, light stands removed and colour added behind the prints.", cover: 2 },
-  { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "One velvet shirt, seven backdrops, from a paint burst to a disc in the clouds." },
+  { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "Paint bursts, playing cards and falling banknotes. Every portrait gets a scene of its own.", columns: 4 },
 ];
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
@@ -143,9 +143,9 @@ export const reframed: (Sizes & { id: string; title: string; note: string; proje
 
 /** Vishal, cut out for the home page. `middle` is where he stands across the picture, `tall` his share of the stage height. */
 export const heroPhoto = { src: "/me/dome.webp", width: 455, height: 738, middle: 0.55, tall: 0.84, alt: "Vishal in a striped plum shirt, looking up and laughing" };
-/** The pictures that circle him. */
+/** The pictures that move past him. Every other one goes to the right side. */
 export const heroWork = [
-  ...["mars-and-venus", "cravery", "hanok", "kiplings", "shadab", "dravida", "makau", "itihaas"].map((s) => projects.find((p) => p.slug === s)!).map((p) => ({ href: `/work/${p.slug}`, title: p.title, src: p.cover.src })),
+  ...["mars-and-venus", "cravery", "hanok", "kiplings", "shadab", "dravida", "makau", "itihaas", "foa"].map((s) => projects.find((p) => p.slug === s)!).map((p) => ({ href: `/work/${p.slug}`, title: p.title, src: p.cover.src })),
   { href: "/design", title: "Posters and social posts", src: posters[2].src },
 ];
 

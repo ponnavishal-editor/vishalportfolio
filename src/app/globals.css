@@ -35,11 +35,29 @@ body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; let
 .navlink:hover, .navlink[aria-current], .navlink[aria-pressed="true"] { background-size: 100% 1px; }
 
 .hero-shade { background: radial-gradient(ellipse 60% 75% at 10% 70%, rgb(18 10 8 / .7), transparent), linear-gradient(to top, rgb(18 10 8 / .75), transparent 45%), linear-gradient(to bottom, rgb(18 10 8 / .6), transparent 22%); }
-/* --ring: centre and radius of the circle across the stage, then its centre and tilt down it, all as shares. */
-.hero-stage { --ring: .68 .25 .56 .16; }
-.hero-man { left: 68%; }
-.hero-card { width: min(15vw, 27svh); }
-@media (max-width: 63.99rem) and (orientation: portrait) { .hero-stage { --ring: .5 .39 .58 .21; } .hero-man { left: 50%; } .hero-card { width: min(23vw, 14svh); } }
+.hero-man { left: 67.5%; }
+/* Moving strips of work. Each card carries its own gap, so half the run is exactly one list. */
+.strip { position: absolute; overflow: hidden; --gap: clamp(.6rem, 1.1vw, 1.25rem); }
+.strip-run { display: flex; animation: drift-y 60s linear infinite; }
+.strip-card { position: relative; display: block; flex: none; overflow: hidden; aspect-ratio: 4 / 5; }
+.strip-down .strip-run, .strip-up .strip-run { flex-direction: column; }
+.strip-down .strip-card, .strip-up .strip-card { margin-bottom: var(--gap); }
+.strip-down .strip-run { animation-direction: reverse; }
+.strip-across .strip-run { width: max-content; animation: drift-x 45s linear infinite; }
+.strip-across .strip-card { height: 100%; margin-right: var(--gap); }
+[data-paused="true"] .strip-run, .strip:has(:focus-visible) .strip-run { animation-play-state: paused; }
+@media (hover: hover) { .strip:hover .strip-run { animation-play-state: paused; } }
+@keyframes drift-y { to { transform: translateY(-50%); } }
+@keyframes drift-x { to { transform: translateX(-50%); } }
+.hero-side { top: 0; bottom: 0; width: 14%; mask-image: linear-gradient(to bottom, transparent 6%, #000 20%, #000 88%, transparent); }
+.hero-row { display: none; }
+@media (max-width: 63.99rem) and (orientation: portrait) {
+  .hero-man { left: 50%; }
+  .hero-side { display: none; }
+  .hero-row { display: block; inset: auto 0 0; z-index: 20; height: clamp(6rem, 15svh, 12rem); }
+  .hero-row .strip-run { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .strip-run { animation: none !important; } }
 
 /* Paint chip: photo on top, the project's colour underneath. The label grows on hover. */
 .chip { display: flex; flex-direction: column; height: 100%; }
