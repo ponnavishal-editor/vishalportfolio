@@ -19,7 +19,7 @@ export type Shot = { src: string; width: number; height: number };
 export type Category = "Food" | "Jewellery" | "Fashion";
 export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[] };
 
-const shots = manifest as Record<string, Shot[]>;
+const shots = manifest as unknown as Record<string, Shot[]>;
 
 /** One entry per brand page. `cover` is the index of the image used on cards. */
 const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
@@ -45,6 +45,38 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
 export const posters = shots.posters;
+const more = (manifest as unknown as { designs: Record<string, Shot> }).designs;
+/** The wall on the design page. This order makes its four columns end level, so recheck the ends after changing it. */
+export const designs: { shot: Shot; title: string }[] = [
+  { shot: posters[0], title: "Brünit club night poster" },
+  { shot: posters[1], title: "Achari paneer tikka post" },
+  { shot: posters[2], title: "Iced mocha post" },
+  { shot: posters[3], title: "The Curing Tree post" },
+  { shot: more.spine, title: "Spine reset programme post" },
+  { shot: more.strongest, title: "Home fitness story, light version" },
+  { shot: more.puzzle, title: "Which piece would fit the puzzle, Modern Muse story" },
+  { shot: posters[5], title: "Burnt garlic fried rice post" },
+  { shot: more.dosa, title: "Ice cream dosa post" },
+  { shot: more.oil, title: "Panchakarma carousel, phase one" },
+  { shot: more.trust, title: "Trust in what your body already knows, carousel panel" },
+  { shot: more.phases, title: "Three phases of Panchakarma, carousel cover" },
+  { shot: more.rhythm, title: "Rhythm over routine, carousel panel" },
+  { shot: posters[4], title: "Search-themed launch teaser" },
+  { shot: more.prawns, title: "Spicy fried prawns post" },
+  { shot: more.paneer, title: "Paneer biryani post" },
+  { shot: posters[7], title: "Vietnamese cold coffee post" },
+  { shot: more.cleanse, title: "Panchakarma carousel, phase two" },
+  { shot: posters[9], title: "Three days to go teaser" },
+  { shot: more.nourish, title: "Nourishment over restriction, carousel panel" },
+  { shot: posters[8], title: "Home fitness story, dark version" },
+  { shot: more.chaos, title: "The calmest chaos we ever sold, Modern Muse post" },
+  { shot: more.dancefloor, title: "Dance-floor energy, Modern Muse post" },
+  { shot: posters[6], title: "Team post on green" },
+  { shot: more.biryani, title: "Chicken fry piece biryani post" },
+  { shot: more.cultivating, title: "Things we’re cultivating, carousel cover" },
+  { shot: more.almond, title: "Bengaluru Bhavan almond milk post" },
+  { shot: more.corn, title: "Crispy corn post" },
+];
 export const wall = shots.wall;
 export const archive = shots.archive;
 export const valentine = shots.valentine;

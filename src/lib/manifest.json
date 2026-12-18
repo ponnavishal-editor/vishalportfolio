@@ -1517,5 +1517,97 @@
    "width": 800,
    "height": 1200
   }
- ]
+ ],
+ "designs": {
+  "almond": {
+   "src": "/work/designs/almond.webp",
+   "width": 1345,
+   "height": 1681
+  },
+  "dosa": {
+   "src": "/work/designs/dosa.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "spine": {
+   "src": "/work/designs/spine.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "phases": {
+   "src": "/work/designs/phases.webp",
+   "width": 1080,
+   "height": 1440
+  },
+  "oil": {
+   "src": "/work/designs/oil.webp",
+   "width": 1080,
+   "height": 1440
+  },
+  "cleanse": {
+   "src": "/work/designs/cleanse.webp",
+   "width": 1080,
+   "height": 1440
+  },
+  "cultivating": {
+   "src": "/work/designs/cultivating.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "rhythm": {
+   "src": "/work/designs/rhythm.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "nourish": {
+   "src": "/work/designs/nourish.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "trust": {
+   "src": "/work/designs/trust.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "dancefloor": {
+   "src": "/work/designs/dancefloor.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "puzzle": {
+   "src": "/work/designs/puzzle.webp",
+   "width": 1013,
+   "height": 1800
+  },
+  "chaos": {
+   "src": "/work/designs/chaos.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "strongest": {
+   "src": "/work/designs/strongest.webp",
+   "width": 810,
+   "height": 1800
+  },
+  "paneer": {
+   "src": "/work/designs/paneer.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "corn": {
+   "src": "/work/designs/corn.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "prawns": {
+   "src": "/work/designs/prawns.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "biryani": {
+   "src": "/work/designs/biryani.webp",
+   "width": 1080,
+   "height": 1350
+  }
+ }
 }
