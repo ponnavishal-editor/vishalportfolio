@@ -40,6 +40,8 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
   { slug: "foa", title: "Flavours of Andhra", category: "Food", colour: "charcoal", kind: "Food and interior retouching", year: "2026", summary: "FOA for short. Curries on black stone and leaf, plus the carved stonework made for the restaurant.", cover: 1 },
   { slug: "aek", title: "AEK", category: "Food", colour: "navy", kind: "Food and drinks retouching", year: "2026", summary: "Kebabs and coolers on royal blue satin, with dum biryani in brass." },
   { slug: "aenugu", title: "Aenugu", category: "Food", colour: "taupe", kind: "Food and interior retouching", year: "2026", summary: "A dark dining room and the plates that come out of it.", cover: 1 },
+  { slug: "bengaluru-bhavan", title: "Bengaluru Bhavan", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Dosas, idiyappam and curries in slatted sun. Greens kept deep, white plates kept white." },
+  { slug: "dusk", title: "Dusk", category: "Food", colour: "camel", kind: "Launch campaign retouching", year: "2025 to 2026", summary: "Teasers for a place that hadn’t opened yet. Every frame is pushed towards the last hour of sun." },
   { slug: "modern-muse", title: "Modern Muse", category: "Fashion", colour: "slate", kind: "Fashion retouching", year: "2025", summary: "Studio sweeps extended, light stands removed and colour added behind the prints.", cover: 2 },
 ];
 
@@ -91,7 +93,7 @@ export const pairs: Pair[] = [
   { id: "nebula", group: "New worlds", title: "Pink under the stars", note: "A plain blue backdrop became a violet night sky, and the silk was lifted to match.", position: "50% 30%", project: "soma" },
   { id: "mirror", group: "New worlds", title: "A sea in the mirror", note: "The mirror caught a dull corner of the studio. Now it holds a sunset.", position: "50% 70%" },
   { id: "elephant", group: "New worlds", title: "The elephant in the room", note: "A round spotlight on a bare wall became a story once the shadow went in.", position: "50% 35%" },
-  { id: "window", group: "New worlds", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%" },
+  { id: "window", group: "New worlds", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%", project: "dusk" },
   { id: "starlight", group: "New worlds", title: "Grey wall, violet night", note: "The studio wall is replaced and the pearls are lifted off the black knit.", position: "50% 30%" },
   { id: "cheers", group: "New worlds", title: "A sky worth toasting", note: "A flat evening sky swapped for blue and cloud, with the drinks brightened to suit.", position: "60% 50%" },
 

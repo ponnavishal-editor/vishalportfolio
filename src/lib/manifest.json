@@ -1885,6 +1885,36 @@
    "src": "/work/ishtaa/24.webp",
    "width": 1001,
    "height": 1500
+  },
+  {
+   "src": "/work/ishtaa/25.webp",
+   "width": 1001,
+   "height": 1500
+  },
+  {
+   "src": "/work/ishtaa/26.webp",
+   "width": 1001,
+   "height": 1500
+  },
+  {
+   "src": "/work/ishtaa/27.webp",
+   "width": 1500,
+   "height": 1001
+  },
+  {
+   "src": "/work/ishtaa/28.webp",
+   "width": 1001,
+   "height": 1500
+  },
+  {
+   "src": "/work/ishtaa/29.webp",
+   "width": 1500,
+   "height": 1001
+  },
+  {
+   "src": "/work/ishtaa/30.webp",
+   "width": 1001,
+   "height": 1500
   }
  ],
  "foa": [
@@ -2809,5 +2839,169 @@
    "width": 1080,
    "height": 1350
   }
- }
+ },
+ "bengaluru-bhavan": [
+  {
+   "src": "/work/bengaluru-bhavan/01.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/02.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/03.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/04.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/05.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/06.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/07.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/08.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/09.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/10.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/11.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/12.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/13.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/14.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/15.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/16.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/17.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/18.webp",
+   "width": 1440,
+   "height": 1800
+  },
+  {
+   "src": "/work/bengaluru-bhavan/19.webp",
+   "width": 1440,
+   "height": 1800
+  }
+ ],
+ "dusk": [
+  {
+   "src": "/work/dusk/01.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/02.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/03.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/04.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/05.webp",
+   "width": 1800,
+   "height": 1201
+  },
+  {
+   "src": "/work/dusk/06.webp",
+   "width": 1800,
+   "height": 1201
+  },
+  {
+   "src": "/work/dusk/07.webp",
+   "width": 1800,
+   "height": 1201
+  },
+  {
+   "src": "/work/dusk/08.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/09.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/10.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/11.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/12.webp",
+   "width": 1201,
+   "height": 1800
+  },
+  {
+   "src": "/work/dusk/13.webp",
+   "width": 1201,
+   "height": 1800
+  }
+ ]
 }
