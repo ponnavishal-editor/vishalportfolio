@@ -3003,5 +3003,42 @@
    "width": 1201,
    "height": 1800
   }
+ ],
+ "studio-portraits": [
+  {
+   "src": "/work/studio-portraits/01.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/02.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/03.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/04.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/05.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/06.webp",
+   "width": 1067,
+   "height": 1600
+  },
+  {
+   "src": "/work/studio-portraits/07.webp",
+   "width": 1067,
+   "height": 1600
+  }
  ]
 }

@@ -43,6 +43,7 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
   { slug: "bengaluru-bhavan", title: "Bengaluru Bhavan", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Dosas, idiyappam and curries in slatted sun. Greens kept deep, white plates kept white." },
   { slug: "dusk", title: "Dusk", category: "Food", colour: "camel", kind: "Launch campaign retouching", year: "2025 to 2026", summary: "Teasers for a place that hadn’t opened yet. Every frame is pushed towards the last hour of sun." },
   { slug: "modern-muse", title: "Modern Muse", category: "Fashion", colour: "slate", kind: "Fashion retouching", year: "2025", summary: "Studio sweeps extended, light stands removed and colour added behind the prints.", cover: 2 },
+  { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "One velvet shirt, seven backdrops, from a paint burst to a disc in the clouds." },
 ];
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));

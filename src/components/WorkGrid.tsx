@@ -1,10 +1,17 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, Flip, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
+import { swatch } from "@/lib/palette";
 import { projects, type Category } from "@/lib/site";
 import ProjectCard from "./ProjectCard";
 
 const filters: ("All" | Category)[] = ["All", "Food", "Jewellery", "Fashion"];
+
+// The closing tile takes up whatever the last row has left at 2, 3 and 4 columns, and hides when the row is full.
+const two = ["max-md:hidden", "max-md:col-span-1"];
+const three = ["md:max-xl:hidden", "md:max-xl:col-span-2", "md:max-xl:col-span-1"];
+const four = ["xl:hidden", "xl:col-span-3", "xl:col-span-2", "xl:col-span-1"];
 
 export default function WorkGrid() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
@@ -54,6 +61,12 @@ export default function WorkGrid() {
       </div>
       <ul ref={grid} className="grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
         {shown.map((p) => <li key={p.slug} data-flip-id={p.slug}><ProjectCard project={p} sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" /></li>)}
+        <li data-flip-id="next" className={`${two[shown.length % 2]} ${three[shown.length % 3]} ${four[shown.length % 4]}`}>
+          <Link href="/contact" style={swatch("burgundy")} className="flex h-full flex-col justify-between gap-6 p-4 md:p-8">
+            <span className="display text-[clamp(1.9rem,5vw,5.5rem)]">Your photos next</span>
+            <span className="underline md:text-xl">Send me a few</span>
+          </Link>
+        </li>
       </ul>
     </>
   );
