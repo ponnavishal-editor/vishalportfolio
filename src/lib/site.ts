@@ -142,8 +142,8 @@ export const reframed: (Sizes & { id: string; title: string; note: string; proje
 ].map((r) => ({ ...r, ...sizes[r.id] }));
 
 /** Vishal, cut out for the home page. `middle` is where he stands across the picture, `tall` his share of the stage height. */
-export const heroPhoto = { src: "/me/dome.webp", width: 455, height: 738, middle: 0.55, tall: 0.84, alt: "Vishal in a striped plum shirt, looking up and laughing" };
-/** The pictures that move past him. Every other one goes to the right side. */
+export const heroPhoto = { src: "/me/collage.webp", alt: "Vishal in a striped plum shirt, looking up and smiling, in front of three black and white portraits and a domed tomb" };
+/** The pictures that move past above the title on phones. */
 export const heroWork = [
   ...["mars-and-venus", "cravery", "hanok", "kiplings", "shadab", "dravida", "makau", "itihaas", "foa"].map((s) => projects.find((p) => p.slug === s)!).map((p) => ({ href: `/work/${p.slug}`, title: p.title, src: p.cover.src })),
   { href: "/design", title: "Posters and social posts", src: posters[2].src },
