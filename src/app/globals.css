@@ -34,8 +34,12 @@ body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; let
 .navlink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: .12em; transition: background-size .45s cubic-bezier(.2, .8, .2, 1); }
 .navlink:hover, .navlink[aria-current], .navlink[aria-pressed="true"] { background-size: 100% 1px; }
 
-.hero-veil { background: radial-gradient(ellipse 62% 62% at 12% 88%, rgb(20 8 6 / .62), transparent), linear-gradient(to top, rgb(20 8 6 / .86), rgb(20 8 6 / .4) 26%, transparent 52%), linear-gradient(to bottom, rgb(20 8 6 / .5), transparent 16%); }
-@media (max-width: 63.99rem) and (orientation: portrait) { .hero-veil { background: linear-gradient(to top, #2c1310 27%, rgb(44 19 16 / .82) 46%, rgb(44 19 16 / .45) 62%, transparent 76%), linear-gradient(to bottom, rgb(20 8 6 / .5), transparent 14%); } }
+.hero-shade { background: radial-gradient(ellipse 60% 75% at 10% 70%, rgb(18 10 8 / .7), transparent), linear-gradient(to top, rgb(18 10 8 / .75), transparent 45%), linear-gradient(to bottom, rgb(18 10 8 / .6), transparent 22%); }
+/* --ring: centre and radius of the circle across the stage, then its centre and tilt down it, all as shares. */
+.hero-stage { --ring: .68 .25 .56 .16; }
+.hero-man { left: 68%; }
+.hero-card { width: min(15vw, 27svh); }
+@media (max-width: 63.99rem) and (orientation: portrait) { .hero-stage { --ring: .5 .39 .58 .21; } .hero-man { left: 50%; } .hero-card { width: min(23vw, 14svh); } }
 
 /* Paint chip: photo on top, the project's colour underneath. The label grows on hover. */
 .chip { display: flex; flex-direction: column; height: 100%; }

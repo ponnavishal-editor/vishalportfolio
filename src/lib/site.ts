@@ -141,13 +141,12 @@ export const reframed: (Sizes & { id: string; title: string; note: string; proje
   { id: "underwater", title: "The same ring, under water", note: "The same raw photo again, this time lying among stones and shells.", project: undefined },
 ].map((r) => ({ ...r, ...sizes[r.id] }));
 
-/** Full-screen home photos: /work/hero/<id>-wide.webp and -tall.webp */
-export const heroSlides = [
-  { id: "lights", title: "City lights, from a studio" },
-  { id: "underwater", title: "One ring, under water" },
-  { id: "swirl", title: "A swirl behind the print" },
-  { id: "leaf", title: "Behind the banana leaf" },
-  { id: "holiday", title: "Rooftop to seaside" },
+/** Vishal, cut out for the home page. `middle` is where he stands across the picture, `tall` his share of the stage height. */
+export const heroPhoto = { src: "/me/dome.webp", width: 455, height: 738, middle: 0.55, tall: 0.84, alt: "Vishal in a striped plum shirt, looking up and laughing" };
+/** The pictures that circle him. */
+export const heroWork = [
+  ...["mars-and-venus", "cravery", "hanok", "kiplings", "shadab", "dravida", "makau", "itihaas"].map((s) => projects.find((p) => p.slug === s)!).map((p) => ({ href: `/work/${p.slug}`, title: p.title, src: p.cover.src })),
+  { href: "/design", title: "Posters and social posts", src: posters[2].src },
 ];
 
 export const recolour = {
