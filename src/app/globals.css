@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #17233f;
+  --color-ivory: #f4ecdc;
+  --color-charcoal: #303338;
+  --color-burgundy: #661626;
+  --color-forest: #1e3b2d;
+  --color-camel: #c79f6d;
+  --color-taupe: #ab9a8b;
+  --color-slate: #4c627d;
+  --color-oxblood: #3d1a16;
+  --color-espresso: #2c1310;
+  --font-sans: var(--font-runiga), Georgia, serif;
+  --font-display: var(--font-kugile), var(--font-runiga), Georgia, serif;
+}
+
+html { background: var(--color-ivory); color: var(--color-espresso); }
+body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; letter-spacing: .012em; font-synthesis: none; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-camel); color: var(--color-espresso); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 90; background: var(--color-espresso); color: var(--color-ivory); padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* Kugile has letters only. Figures and punctuation fall through to Runiga. */
+@layer components { .display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; } }
+/* Runiga draws @ and the full stop as hairlines, too faint in an email address. */
+.firm { -webkit-text-stroke: .035em currentColor; }
+.gutter { padding-inline: clamp(1.1rem, 3vw, 3.25rem); }
+
+.underlink { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .12em; transition: background-size .5s cubic-bezier(.2, .8, .2, 1); }
+.underlink:hover { background-size: 0 1px; background-position: 100% 100%; }
+.navlink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: .12em; transition: background-size .45s cubic-bezier(.2, .8, .2, 1); }
+.navlink:hover, .navlink[aria-current], .navlink[aria-pressed="true"] { background-size: 100% 1px; }
+
+.shade { background: linear-gradient(to top, rgb(20 8 6 / .82), rgb(20 8 6 / .34) 40%, transparent 64%), linear-gradient(to bottom, rgb(20 8 6 / .55), transparent 22%); }
+
+/* Paint chip: photo on top, the project's colour underneath. The label grows on hover. */
+.chip { display: flex; flex-direction: column; height: 100%; }
+.chip img { transition: scale 1.1s cubic-bezier(.2, .8, .2, 1); }
+.chip:hover img { scale: 1.05; }
+.chip-label { padding: 1rem 1rem 1.15rem; transition: padding .55s cubic-bezier(.2, .8, .2, 1); }
+.chip:hover .chip-label, .chip:focus-visible .chip-label { padding-bottom: 2.1rem; }
+
+.compare { position: relative; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible) { outline: 2px solid var(--color-ivory); outline-offset: 4px; }
+
+.track { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.track > * { scroll-snap-align: center; flex-shrink: 0; }
+.is-driven .track { overflow: visible; width: max-content; }
+
+/* Hide what GSAP brings in on load so it never flashes first. Shows itself after 3s if scripts fail. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  h1.display, [data-intro] { visibility: hidden; animation: show 0s 3s forwards; }
+}
+@keyframes show { to { visibility: visible; } }
+.line-mask { padding: .12em .06em .36em; margin: -.12em -.06em -.36em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

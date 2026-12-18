@@ -1,0 +1,110 @@
+{
+ "puzzle": {
+  "edit": {
+   "src": "/work/reframed/puzzle-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/puzzle-raw.webp",
+   "width": 1800,
+   "height": 1200
+  }
+ },
+ "seaside": {
+  "edit": {
+   "src": "/work/reframed/seaside-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/seaside-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ },
+ "hoodies": {
+  "edit": {
+   "src": "/work/reframed/hoodies-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/hoodies-raw.webp",
+   "width": 1800,
+   "height": 1200
+  }
+ },
+ "dancefloor": {
+  "edit": {
+   "src": "/work/reframed/dancefloor-edit.webp",
+   "width": 1080,
+   "height": 1350
+  },
+  "raw": {
+   "src": "/work/reframed/dancefloor-raw.webp",
+   "width": 1800,
+   "height": 1200
+  }
+ },
+ "dusk": {
+  "edit": {
+   "src": "/work/reframed/dusk-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/dusk-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ },
+ "trio": {
+  "edit": {
+   "src": "/work/reframed/trio-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/trio-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ },
+ "fire": {
+  "edit": {
+   "src": "/work/reframed/fire-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/fire-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ },
+ "chaos": {
+  "edit": {
+   "src": "/work/reframed/chaos-edit.webp",
+   "width": 1200,
+   "height": 1800
+  },
+  "raw": {
+   "src": "/work/reframed/chaos-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ },
+ "underwater": {
+  "edit": {
+   "src": "/work/reframed/underwater-edit.webp",
+   "width": 1800,
+   "height": 1200
+  },
+  "raw": {
+   "src": "/work/reframed/underwater-raw.webp",
+   "width": 1200,
+   "height": 1800
+  }
+ }
+}

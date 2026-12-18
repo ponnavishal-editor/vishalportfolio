@@ -1,0 +1,131 @@
+import manifest from "./manifest.json";
+import reframedSizes from "./reframed.json";
+import tones from "./tones.json";
+import type { Colour } from "./palette";
+
+/** Edit your details here. Empty links are left out of the site. */
+export const site = {
+  name: "Vishal",
+  role: "Photo editor and graphic designer",
+  email: "ponnafunny@gmail.com",
+  phone: "70756 28701",
+  phoneHref: "tel:+917075628701",
+  instagram: "", // full URL
+  behance: "", // full URL
+};
+
+export type Shot = { src: string; width: number; height: number };
+export type Category = "Food" | "Jewellery" | "Fashion";
+export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[] };
+
+const shots = manifest as Record<string, Shot[]>;
+
+/** One entry per brand page. `cover` is the index of the image used on cards. */
+const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
+  { slug: "soma", title: "Soma Jewellery", category: "Jewellery", colour: "burgundy", kind: "Jewellery and bridal retouching", year: "2026", summary: "Temple gold, emeralds and diamonds, from marigold sets to quiet portraits. Backdrops stay low so the jewellery comes forward." },
+  { slug: "mars-and-venus", title: "Mars & Venus", category: "Jewellery", colour: "slate", kind: "Product and campaign retouching", year: "2025", summary: "Gold on stone, crystal and moving water. Reflections cleaned, metal kept warm, skin left looking like skin." },
+  { slug: "hanok", title: "Hanok", category: "Food", colour: "oxblood", kind: "Food retouching", year: "2025 to 2026", summary: "Ramen, sushi and a full Christmas menu. The festive set is matched frame by frame to one red." },
+  { slug: "shadab", title: "Shadab", category: "Food", colour: "camel", kind: "Food, packaging and key visuals", year: "2026", summary: "Biryani, haleem and the packs they travel in, from the menu shots to a building wrapped for launch." },
+  { slug: "kosaraju", title: "Kosaraju", category: "Fashion", colour: "charcoal", kind: "Sari retouching", year: "2025", summary: "Silk saris on painted backdrops. Weave and zari kept crisp, colour kept true to the cloth." },
+  { slug: "cravery", title: "Cravery", category: "Food", colour: "burgundy", kind: "Food and product retouching", year: "2026", summary: "Cookie tins, burgers and loaded plates. Bright colour, clean edges and nothing that looks plastic." },
+  { slug: "itihaas", title: "Itihaas", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Biryani, kebabs and ragi sangati on block-print and teak, graded warm across two shoots." },
+  { slug: "kanuma", title: "Kanuma", category: "Food", colour: "taupe", kind: "Food and interior retouching", year: "2025 to 2026", summary: "Low window light, brick and stone. Interiors and plates share the same quiet grade." },
+  { slug: "am-aha", title: "Am Aha", category: "Food", colour: "forest", kind: "Food and drinks retouching", year: "2025 to 2026", summary: "Leaf-wrapped pulao, flying prawns and bright coolers across three separate shoots." },
+  { slug: "accha-telugu", title: "Accha Telugu", category: "Food", colour: "oxblood", kind: "Food and interior retouching", year: "2025 to 2026", summary: "Terracotta walls, maroon booths and Telugu plates. The whole set leans on the restaurant’s own red." },
+  { slug: "makau", title: "Makau", category: "Food", colour: "navy", kind: "Food and drinks retouching", year: "2025", summary: "Christmas cocktails, tacos and desserts pulled out of very low light.", cover: 1 },
+  { slug: "kiplings", title: "Kiplings", category: "Food", colour: "navy", kind: "Café retouching", year: "2026", summary: "Coffee, matcha and breakfast in hard morning sun. Shadows kept long and whites kept clean.", cover: 1 },
+  { slug: "dravida", title: "Dravida", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Dosas and curries in hard window light. Deep blacks, green leaf, brass left to glow." },
+  { slug: "ishtaa", title: "Ishtaa", category: "Food", colour: "camel", kind: "Social design and retouching", year: "2025", summary: "A dish-by-dish social series with a dotted frame and quiet captions." },
+  { slug: "kali", title: "Kali", category: "Food", colour: "charcoal", kind: "Food and interior retouching", year: "2026", summary: "Curries on black stone and leaf, plus the carved stonework made for the restaurant.", cover: 1 },
+  { slug: "aek", title: "AEK", category: "Food", colour: "navy", kind: "Food and drinks retouching", year: "2026", summary: "Kebabs and coolers on royal blue satin, with dum biryani in brass." },
+  { slug: "aenugu", title: "Aenugu", category: "Food", colour: "taupe", kind: "Food and interior retouching", year: "2026", summary: "A dark dining room and the plates that come out of it.", cover: 1 },
+  { slug: "modern-muse", title: "Modern Muse", category: "Fashion", colour: "slate", kind: "Fashion retouching", year: "2025", summary: "Studio sweeps extended, light stands removed and colour added behind the prints.", cover: 2 },
+];
+
+export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
+export const posters = shots.posters;
+export const valentine = shots.valentine;
+
+/** Home page slides. Images live in /work/slides/<slug>-wide.webp and -tall.webp */
+export const slides = ["soma", "hanok", "mars-and-venus", "kosaraju", "shadab"].map((slug) => {
+  const p = projects.find((q) => q.slug === slug)!;
+  return { slug, title: p.title, colour: p.colour };
+});
+
+export const pairGroups = ["New worlds", "Portraits and jewellery", "Skies and places", "Food and drink"] as const;
+/** `project` also shows the pair on that brand's page. `position` is the part kept in view when cropped. */
+export type Pair = { id: string; group: (typeof pairGroups)[number]; title: string; note: string; position: string; project?: string };
+
+export const pairs: Pair[] = [
+  { id: "holiday", group: "New worlds", title: "Rooftop to seaside", note: "A grey rooftop, rebuilt as a beach. The sea, the clouds and the palm were all added afterwards.", position: "50% 60%" },
+  { id: "beach", group: "New worlds", title: "Studio to shoreline", note: "Shot on a plain paper sweep. The sand, the surf and the warmer light came later.", position: "50% 45%" },
+  { id: "nebula", group: "New worlds", title: "Pink under the stars", note: "A plain blue backdrop became a violet night sky, and the silk was lifted to match.", position: "50% 30%", project: "soma" },
+  { id: "mirror", group: "New worlds", title: "A sea in the mirror", note: "The mirror caught a dull corner of the studio. Now it holds a sunset.", position: "50% 70%" },
+  { id: "elephant", group: "New worlds", title: "The elephant in the room", note: "A round spotlight on a bare wall became a story once the shadow went in.", position: "50% 35%" },
+  { id: "window", group: "New worlds", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%" },
+  { id: "starlight", group: "New worlds", title: "Grey wall, violet night", note: "The studio wall is replaced and the pearls are lifted off the black knit.", position: "50% 30%" },
+  { id: "cheers", group: "New worlds", title: "A sky worth toasting", note: "A flat evening sky swapped for blue and cloud, with the drinks brightened to suit.", position: "60% 50%" },
+
+  { id: "saris", group: "Portraits and jewellery", title: "Depth and silk", note: "The flat haze is gone. Blacks go deep, the marigolds light up and each piece of gold separates from the silk.", position: "50% 40%", project: "soma" },
+  { id: "bridal", group: "Portraits and jewellery", title: "Quieter backdrop", note: "The orange drape was fighting the lehenga. Taking it down to brown gives the red back to the dress.", position: "50% 55%" },
+  { id: "emerald", group: "Portraits and jewellery", title: "Green against white", note: "Shirt taken to a clean white, so the emerald is the only strong colour left.", position: "50% 50%" },
+  { id: "bluesari", group: "Portraits and jewellery", title: "Blue on blue", note: "A muddy blue frame split into two clear ones: deep backdrop, pale silk.", position: "50% 25%" },
+  { id: "temple", group: "Portraits and jewellery", title: "Gold out of shadow", note: "Contrast and warmth brought up until every link of the gold can be read.", position: "50% 45%" },
+  { id: "hands", group: "Portraits and jewellery", title: "One clean red", note: "Creases and banding removed from the backdrop, skin evened, gold lifted.", position: "50% 60%" },
+  { id: "mint", group: "Portraits and jewellery", title: "Softer light", note: "The teal cast is eased out of the skin and the stones get their sparkle back.", position: "50% 25%" },
+  { id: "redset", group: "Portraits and jewellery", title: "Red velvet, real gold", note: "The cloth goes from brown to true red and the gold turns yellow again.", position: "50% 70%" },
+
+  { id: "amaha", group: "Skies and places", title: "The tree had to go", note: "Branches and the building behind are gone, so the brick curve stands against open sky.", position: "50% 55%", project: "am-aha" },
+  { id: "tower", group: "Skies and places", title: "No more wires", note: "Cables removed and a flat sky replaced, with the concrete texture sharpened.", position: "50% 50%", project: "kanuma" },
+  { id: "kanuma", group: "Skies and places", title: "Clean the neighbourhood", note: "The block next door and the overhead lines are taken out. New sky, warmer stone.", position: "50% 55%" },
+  { id: "terracotta", group: "Skies and places", title: "Terracotta at full strength", note: "A deeper sky and richer walls, with the shade under the roof kept dark.", position: "50% 50%", project: "accha-telugu" },
+  { id: "driveway", group: "Skies and places", title: "Blown sky, rebuilt", note: "The camera recorded plain white above the roof. The blue and the cloud are mine.", position: "50% 50%" },
+  { id: "terrace", group: "Skies and places", title: "Evening on the terrace", note: "A white midday sky becomes a soft grey-gold evening and the greens calm down.", position: "50% 50%" },
+  { id: "office", group: "Skies and places", title: "Lights on", note: "An underexposed room opened up until the orange chairs and the mural can be seen.", position: "50% 50%" },
+  { id: "pool", group: "Skies and places", title: "Still water", note: "The pool is taken to a deep, even turquoise with the reflection showing in it.", position: "50% 45%" },
+
+  { id: "platter", group: "Food and drink", title: "Light on the plate", note: "Same cloth, same plate. The edges fall away so the eye lands on the food.", position: "50% 50%", project: "shadab" },
+  { id: "table", group: "Food and drink", title: "Dinner in the dark", note: "A very dark frame recovered, with the wood kept warm and the booth kept moody.", position: "50% 55%" },
+  { id: "roti", group: "Food and drink", title: "Heat and char", note: "A pale, washed-out plate given contrast, so the blisters on the bread stand out.", position: "50% 50%" },
+  { id: "sandwich", group: "Food and drink", title: "White means white", note: "A dull grey table cleaned to white without losing the plate’s rim.", position: "50% 50%" },
+  { id: "icedtea", group: "Food and drink", title: "Cut out, still grounded", note: "Studio edges removed and the background cleared, with the glass’s own shadow left in.", position: "50% 55%" },
+  { id: "biryani", group: "Food and drink", title: "Warm the wall", note: "The cold blue wall is turned to blush so it belongs with the copper.", position: "50% 70%", project: "accha-telugu" },
+  { id: "waffles", group: "Food and drink", title: "Proper pink", note: "A dusty backdrop brightened to a clean pink, with the chocolate kept glossy.", position: "50% 50%", project: "cravery" },
+  { id: "thali", group: "Food and drink", title: "Lost in black", note: "The worn table drops away to black and the plate holds all the light.", position: "50% 40%", project: "dravida" },
+];
+
+type Sizes = { edit: Shot; raw: Shot };
+const sizes = reframedSizes as Record<string, Sizes>;
+/** Edits that were recropped or rebuilt, shown next to the raw photo. */
+export const reframed: (Sizes & { id: string; title: string; note: string; project?: string })[] = [
+  { id: "puzzle", title: "Off the paper roll", note: "Lights, stands and curtains gone. A swirl in the colours of the print takes their place.", project: "modern-muse" },
+  { id: "seaside", title: "One ring, by the sea", note: "Photographed alone on a dark surface, then set into sand with shells and surf.", project: undefined },
+  { id: "hoodies", title: "Two hoodies, one backdrop", note: "The sweep is extended to fill the frame and lilac shapes sit behind the pair.", project: "modern-muse" },
+  { id: "dancefloor", title: "From set to poster", note: "Recropped to portrait, window light added to the wall, then set with type.", project: "modern-muse" },
+  { id: "dusk", title: "Gold at dusk", note: "Orange satin turned violet, with a temple at nightfall behind it.", project: undefined },
+  { id: "trio", title: "Three of one", note: "One model, three poses, put together in a single frame.", project: "modern-muse" },
+  { id: "fire", title: "A profile and a fire", note: "A near-black silhouette, filled in behind with burning orange smoke.", project: undefined },
+  { id: "chaos", title: "Calm on colour", note: "Cut from a beige studio and dropped on orange, white and mustard.", project: "modern-muse" },
+  { id: "underwater", title: "The same ring, under water", note: "The same raw photo again, this time lying among stones and shells.", project: undefined },
+].map((r) => ({ ...r, ...sizes[r.id] }));
+
+export const recolour = {
+  frames: ["04376", "04380", "04389"],
+  colours: [
+    { hex: "6E424C", name: "Plum", on: "#f4ecdc" },
+    { hex: "5C575C", name: "Grey", on: "#f4ecdc" },
+    { hex: "37A248", name: "Green", on: "#120604" },
+    { hex: "008AA5", name: "Teal", on: "#120604" },
+  ],
+};
+
+export const videos = [
+  { id: "bun", label: "Bun maska, dipped" },
+  { id: "coffee", label: "Orange and espresso" },
+  { id: "cheese", label: "Cheese pull" },
+  { id: "dessert", label: "Rose milk pour" },
+  { id: "brownies", label: "Box of six" },
+];
+
+/** Dominant colours measured from each raw photo and its edit by the import script. */
+export const pairTones = tones as Record<string, { raw: string[]; edit: string[] }>;
