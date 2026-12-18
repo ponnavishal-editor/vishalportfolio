@@ -24,13 +24,13 @@ export default function Develop() {
       <div data-stage className="relative h-[280svh] motion-reduce:h-svh">
         <div className="sticky top-0 h-svh overflow-hidden">
           <div data-frame className="absolute inset-0">
-            <Image src="/work/pairs/platter-raw.webp" alt="A plate of prawns on a patterned red cloth, straight from the camera" fill sizes="100vw" className="object-cover" />
+            <Image src="/work/pairs/starlight-full-raw.webp" alt="A model in pearls and an emerald pendant against a grey studio wall, straight from the camera" fill sizes="(max-aspect-ratio: 2/3) 67vh, 100vw" className="object-cover object-[50%_30%]" />
             <div data-after className="absolute inset-0">
-              <Image src="/work/pairs/platter-edit.webp" alt="The same plate after retouching, with the cloth falling into shadow" fill sizes="100vw" className="object-cover" />
+              <Image src="/work/pairs/starlight-full-edit.webp" alt="The same portrait after retouching, with a violet night sky behind" fill sizes="(max-aspect-ratio: 2/3) 67vh, 100vw" className="object-cover object-[50%_30%]" />
             </div>
           </div>
           <div data-caption className="gutter absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-5 bg-gradient-to-t from-black/80 to-transparent pb-10 pt-32">
-            <p className="display text-[clamp(2.25rem,5vw,5rem)]">Same plate, after the edit</p>
+            <p className="display text-[clamp(2.25rem,5vw,5rem)]">Grey wall, violet night</p>
             <Link href="/retouching" className="bg-ivory px-7 py-4 text-espresso transition-colors hover:bg-camel">Compare more photos</Link>
           </div>
         </div>

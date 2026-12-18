@@ -111,7 +111,7 @@ export const heroSlides = [
   { id: "lights", title: "City lights, from a studio" },
   { id: "underwater", title: "One ring, under water" },
   { id: "swirl", title: "A swirl behind the print" },
-  { id: "charminar", title: "Charminar in red" },
+  { id: "leaf", title: "Behind the banana leaf" },
   { id: "holiday", title: "Rooftop to seaside" },
 ];
 
