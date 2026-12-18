@@ -37,7 +37,8 @@ body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; let
 /* A moving row of work. Each card carries its own gap, so half the run is exactly one list. */
 .strip { overflow: hidden; --gap: clamp(.6rem, 1.1vw, 1.25rem); }
 .strip-run { display: flex; width: max-content; height: 100%; animation: drift-x 45s linear infinite; }
-.strip-card { position: relative; display: block; flex: none; overflow: hidden; height: 100%; aspect-ratio: 4 / 5; margin-right: var(--gap); }
+.strip-card { position: relative; display: block; flex: none; overflow: hidden; height: 100%; aspect-ratio: 3 / 2; margin-right: var(--gap); }
+@media (max-width: 63.99rem) and (orientation: portrait) { .strip-card { aspect-ratio: 4 / 5; } }
 [data-paused="true"] .strip-run, .strip:has(:focus-visible) .strip-run { animation-play-state: paused; }
 @media (hover: hover) { .strip:hover .strip-run { animation-play-state: paused; } }
 @keyframes drift-x { to { transform: translateX(-50%); } }

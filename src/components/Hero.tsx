@@ -6,7 +6,7 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { heroPhoto as me, heroWork as work, site } from "@/lib/site";
 import Nav from "./Nav";
 
-/** Vishal's collage fills the screen, with the title below it. On phones a row of work moves past above the title. */
+/** Vishal's collage fills the screen, with a row of work moving past below it, above the title. */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(true);
@@ -29,13 +29,13 @@ export default function Hero() {
       </div>
 
       {/* The list is drawn twice so the loop has no seam. */}
-      <div data-intro className="strip relative z-10 hidden h-[clamp(5.5rem,14svh,12rem)] shrink-0 pt-[.6rem] max-lg:portrait:block">
+      <div data-intro className="strip relative z-10 h-[calc(8vw+.6rem)] shrink-0 pt-[.6rem] max-lg:portrait:h-[clamp(5.5rem,14svh,12rem)]">
         <div className="strip-run">
           {[...work, ...work].map((c, i) => {
             const copy = i >= work.length;
             return (
               <Link key={i} href={c.href} aria-label={c.title} aria-hidden={copy} tabIndex={copy ? -1 : undefined} className="strip-card">
-                <Image src={c.src} alt="" fill sizes="30vw" className="object-cover" />
+                <Image src={c.src} alt="" fill sizes="(orientation: portrait) 30vw, 12vw" className="object-cover" />
               </Link>
             );
           })}
@@ -46,7 +46,7 @@ export default function Hero() {
         <div className="relative">
           <h1 className="display whitespace-nowrap text-[clamp(2.7rem,13.4vw,7rem)] landscape:text-[clamp(2.75rem,4vw,5rem)]">Hi, I’m {site.name}</h1>
           <p data-intro className="display mt-1 whitespace-nowrap text-[clamp(1.2rem,5.4vw,2.5rem)] leading-[1.2] landscape:text-[clamp(1.2rem,1.5vw,1.85rem)]">{site.role}</p>
-          <button data-intro type="button" aria-label={playing ? "Pause motion" : "Play motion"} onClick={() => setPlaying(!playing)} className="absolute -right-3.5 top-1 hidden h-11 w-11 cursor-pointer place-items-center hover:bg-ivory/20 motion-reduce:!hidden max-lg:portrait:grid">
+          <button data-intro type="button" aria-label={playing ? "Pause motion" : "Play motion"} onClick={() => setPlaying(!playing)} className="absolute -right-3.5 top-1 grid h-11 w-11 cursor-pointer place-items-center hover:bg-ivory/20 motion-reduce:hidden lg:-right-14">
             <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden>{playing ? <path d="M1 0h4v16H1zM9 0h4v16H9z" /> : <path d="M1 0l13 8-13 8z" />}</svg>
           </button>
         </div>
