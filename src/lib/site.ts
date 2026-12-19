@@ -15,6 +15,16 @@ export const site = {
   behance: "", // full URL
 };
 
+/** The programs shown on the home page. Logos live in public/tools. */
+export const tools = [
+  { name: "Adobe Photoshop", logo: "/tools/photoshop.svg" },
+  { name: "Adobe Illustrator", logo: "/tools/illustrator.svg" },
+  { name: "Adobe Lightroom", logo: "/tools/lightroom.svg" },
+  { name: "Canva", logo: "/tools/canva.svg" },
+  { name: "DaVinci Resolve", logo: "/tools/davinci-resolve.webp" },
+  { name: "Adobe Premiere Pro", logo: "/tools/premiere-pro.svg" },
+];
+
 export type Shot = { src: string; width: number; height: number };
 export type Category = "Food" | "Jewellery" | "Fashion";
 export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[]; columns?: 3 | 4 };
