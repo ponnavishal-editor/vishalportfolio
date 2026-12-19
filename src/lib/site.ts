@@ -148,7 +148,8 @@ export const pairs: Pair[] = [
   { id: "elephant", group: "Composites", title: "The elephant in the room", note: "A round spotlight on a bare wall became a story once the shadow went in.", position: "50% 35%" },
   { id: "window", group: "Composites", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%", project: "dusk" },
 
-  { id: "feast", title: "The whole spread", note: "The red is brought back to the table, marks are cleaned off it and every dish gets its colour back.", position: "45% 50%", project: "shadab" },
+  { id: "linen", title: "Dark table, soft linen", note: "The wooden table and black backdrop became pink linen. Candles were added and the side bowl swapped.", position: "50% 45%", project: "shadab" },
+  { id: "serving", title: "A lighter table", note: "Pale cloth replaces the dark wood, and the haleem gets a fresh topping.", position: "60% 40%", project: "shadab" },
   { id: "biryani", title: "Warm the wall", note: "The cold blue wall is turned to blush so it belongs with the copper.", position: "50% 70%", project: "accha-telugu" },
   { id: "waffles", title: "Proper pink", note: "A dusty backdrop brightened to a clean pink, with the chocolate kept glossy.", position: "50% 50%", project: "cravery" },
   { id: "thali", title: "Lost in black", note: "The worn table drops away to black and the plate holds all the light.", position: "50% 40%", project: "dravida" },
