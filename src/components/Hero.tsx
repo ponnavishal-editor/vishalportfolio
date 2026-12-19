@@ -42,7 +42,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="gutter relative z-10 flex shrink-0 flex-col gap-3 bg-espresso pb-4 pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pb-3 lg:pt-4">
+      <div className="weave gutter relative z-10 flex shrink-0 flex-col gap-3 bg-espresso pb-4 pt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pb-3 lg:pt-4">
         <div className="relative">
           <h1 className="display whitespace-nowrap text-[clamp(2.7rem,13.4vw,7rem)] landscape:text-[clamp(2.75rem,4vw,5rem)]">Hi, I’m {site.name}</h1>
           <p data-intro className="display mt-1 whitespace-nowrap text-[clamp(1.2rem,5.4vw,2.5rem)] leading-[1.2] landscape:text-[clamp(1.2rem,1.5vw,1.85rem)]">{site.role}</p>

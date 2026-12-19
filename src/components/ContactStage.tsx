@@ -25,7 +25,7 @@ export default function ContactStage() {
   const [n, setN] = useState(0);
   const job = jobs[n], tone = palette[job.colour];
   return (
-    <div className="transition-colors duration-700" style={{ backgroundColor: tone.hex, color: tone.on }}>
+    <div className="weave transition-colors duration-700" style={{ backgroundColor: tone.hex, color: tone.on }}>
       <Nav current="/contact" colour={job.colour} />
       <main id="main" className="gutter page-top grid gap-12 pb-20 lg:min-h-svh lg:grid-cols-[7fr_5fr] lg:gap-16 lg:pb-32">
         <div className="flex flex-col gap-12">

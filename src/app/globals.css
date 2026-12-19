@@ -17,6 +17,8 @@
 
 html { background: var(--color-ivory); color: var(--color-espresso); }
 body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; letter-spacing: .012em; font-synthesis: none; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+/* Faint paper weave on page and section colours. It sits behind the content, never over photos. */
+body, footer, .weave, .page-top[class*="bg-"], section[class*="bg-"], section[style*="background"] { background-image: url("/grain.webp"); background-size: 320px; }
 ::selection { background: var(--color-camel); color: var(--color-espresso); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 

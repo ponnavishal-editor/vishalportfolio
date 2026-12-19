@@ -47,7 +47,7 @@ export default function Nav({ current, colour = "ivory", clear = false }: { curr
 
   return (
     <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50">
-      <div className="gutter relative z-10 flex items-center justify-between py-4 transition-[translate,background-color,color] duration-500"
+      <div className={`${see ? "" : "weave "}gutter relative z-10 flex items-center justify-between py-4 transition-[translate,background-color,color] duration-500`}
         style={{ translate: hidden && !open ? "0 -101%" : "0 0", backgroundColor: see ? "transparent" : tone.hex, color: see ? palette.ivory.hex : tone.on }}>
         <Link href="/" className="display text-[1.9rem] leading-none">{site.name}</Link>
         <ul className="flex items-baseline gap-9 max-md:hidden">

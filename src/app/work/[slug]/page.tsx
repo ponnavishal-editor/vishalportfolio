@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   return (
     <Animate>
       <Nav current="/work" colour={p.colour} />
-      <div style={swatch(p.colour)}>
+      <div className="weave" style={swatch(p.colour)}>
         <header className="grid pt-16 lg:h-svh lg:min-h-[38rem] lg:grid-cols-[7fr_5fr]">
           <div className="gutter flex flex-col justify-between gap-10 pb-10 pt-12 lg:pb-12 lg:pt-16">
             <h1 className="display h-page break-words">{p.title}</h1>
