@@ -13,6 +13,7 @@ export const site = {
   phoneHref: "tel:+917075628701",
   resume: "/Ponna_Vishal_Resume.pdf", // file in public
   letter: "/Pakanati_Studios_Experience_Letter.jpg", // file in public
+  linkedin: "", // full URL
   instagram: "", // full URL
   behance: "", // full URL
 };
@@ -29,7 +30,7 @@ export const tools = [
 
 export type Shot = { src: string; width: number; height: number };
 export type Category = "Food" | "Jewellery" | "Fashion";
-export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[]; columns?: 3 | 4 };
+export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[] };
 
 const shots = manifest as unknown as Record<string, Shot[]>;
 
@@ -55,7 +56,7 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
   { slug: "bengaluru-bhavan", title: "Bengaluru Bhavan", category: "Food", colour: "forest", kind: "Food retouching", year: "2026", summary: "Dosas, idiyappam and curries in slatted sun. Greens kept deep, white plates kept white." },
   { slug: "dusk", title: "Dusk", category: "Food", colour: "camel", kind: "Launch campaign retouching", year: "2025 to 2026", summary: "Teasers for a place that hadn’t opened yet. Every frame is pushed towards the last hour of sun." },
   { slug: "modern-muse", title: "Modern Muse", category: "Fashion", colour: "slate", kind: "Fashion retouching", year: "2025", summary: "Studio sweeps extended, light stands removed and colour added behind the prints.", cover: 2 },
-  { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "Paint bursts, playing cards and falling banknotes. Every portrait gets a scene of its own.", columns: 4 },
+  { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "Paint bursts, playing cards and falling banknotes. Every portrait gets a scene of its own." },
 ];
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
@@ -96,46 +97,63 @@ export const wall = shots.wall;
 export const archive = shots.archive;
 export const valentine = shots.valentine;
 
-export const pairGroups = ["New worlds", "Portraits and jewellery", "Skies and places", "Food and drink"] as const;
-/** `project` also shows the pair on that brand's page. `position` is the part kept in view when cropped. */
-export type Pair = { id: string; group: (typeof pairGroups)[number]; title: string; note: string; position: string; project?: string };
+/** The five kinds of retouching, in the order they appear on the page. */
+export const pairGroups = [
+  { name: "Skin retouching", note: "Blemishes, bumps and shine cleared, with an even tone across the face." },
+  { name: "Colour correction", note: "White balance, contrast and tone, matched to how the subject really looked." },
+  { name: "Background replacement", note: "New skies, clean walls and whole new settings behind the same subject." },
+  { name: "Product retouching", note: "Dust, creases and marks removed, with labels and metal kept crisp." },
+  { name: "Composites", note: "Separate pictures joined into one believable scene." },
+] as const;
+/** `project` shows the pair on that brand's page, and pairs without a `group` appear only there. `position` is the part kept in view when cropped. */
+export type Pair = { id: string; group?: (typeof pairGroups)[number]["name"]; title: string; note: string; position: string; project?: string };
 
 export const pairs: Pair[] = [
-  { id: "holiday", group: "New worlds", title: "Rooftop to seaside", note: "A grey rooftop, rebuilt as a beach. The sea, the clouds and the palm were all added afterwards.", position: "50% 60%" },
-  { id: "beach", group: "New worlds", title: "Studio to shoreline", note: "Shot on a plain paper sweep. The sand, the surf and the warmer light came later.", position: "50% 45%" },
-  { id: "nebula", group: "New worlds", title: "Pink under the stars", note: "A plain blue backdrop became a violet night sky, and the silk was lifted to match.", position: "50% 30%", project: "soma" },
-  { id: "mirror", group: "New worlds", title: "A sea in the mirror", note: "The mirror caught a dull corner of the studio. Now it holds a sunset.", position: "50% 70%" },
-  { id: "elephant", group: "New worlds", title: "The elephant in the room", note: "A round spotlight on a bare wall became a story once the shadow went in.", position: "50% 35%" },
-  { id: "window", group: "New worlds", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%", project: "dusk" },
-  { id: "starlight", group: "New worlds", title: "Grey wall, violet night", note: "The studio wall is replaced and the pearls are lifted off the black knit.", position: "50% 30%" },
-  { id: "cheers", group: "New worlds", title: "A sky worth toasting", note: "A flat evening sky swapped for blue and cloud, with the drinks brightened to suit.", position: "60% 50%" },
+  { id: "jasmine", group: "Skin retouching", title: "Soft and even", note: "Patches on the cheek and forehead evened out, then the light lifted a little.", position: "50% 35%" },
+  { id: "glow", group: "Skin retouching", title: "Shine down, tone even", note: "Bumps and hot spots on the cheek smoothed away, and the grey light warmed.", position: "50% 20%" },
+  { id: "bridegold", group: "Skin retouching", title: "Skin against gold", note: "The haze is removed, skin tone evened and the set behind taken darker so the face leads.", position: "50% 25%" },
+  { id: "profile", group: "Skin retouching", title: "A cleaner profile", note: "Blemishes and stray hairs cleared from the jaw and neck, with deeper contrast behind.", position: "50% 35%" },
+  { id: "rose", group: "Skin retouching", title: "Quiet portrait, quiet work", note: "Small marks cleared, skin smoothed and the yellow cast taken out.", position: "50% 25%" },
+  { id: "mint", group: "Skin retouching", title: "Softer light", note: "The teal cast is eased out of the skin and the stones get their sparkle back.", position: "50% 25%" },
+  { id: "hands", group: "Skin retouching", title: "One clean red", note: "Creases and banding removed from the backdrop, skin evened, gold lifted.", position: "50% 60%" },
 
-  { id: "saris", group: "Portraits and jewellery", title: "Depth and silk", note: "The flat haze is gone. Blacks go deep, the marigolds light up and each piece of gold separates from the silk.", position: "50% 40%", project: "soma" },
-  { id: "bridal", group: "Portraits and jewellery", title: "Quieter backdrop", note: "The orange drape was fighting the lehenga. Taking it down to brown gives the red back to the dress.", position: "50% 55%" },
-  { id: "emerald", group: "Portraits and jewellery", title: "Green against white", note: "Shirt taken to a clean white, so the emerald is the only strong colour left.", position: "50% 50%" },
-  { id: "bluesari", group: "Portraits and jewellery", title: "Blue on blue", note: "A muddy blue frame split into two clear ones: deep backdrop, pale silk.", position: "50% 25%" },
-  { id: "temple", group: "Portraits and jewellery", title: "Gold out of shadow", note: "Contrast and warmth brought up until every link of the gold can be read.", position: "50% 45%" },
-  { id: "hands", group: "Portraits and jewellery", title: "One clean red", note: "Creases and banding removed from the backdrop, skin evened, gold lifted.", position: "50% 60%" },
-  { id: "mint", group: "Portraits and jewellery", title: "Softer light", note: "The teal cast is eased out of the skin and the stones get their sparkle back.", position: "50% 25%" },
-  { id: "redset", group: "Portraits and jewellery", title: "Red velvet, real gold", note: "The cloth goes from brown to true red and the gold turns yellow again.", position: "50% 70%" },
+  { id: "bluesari", group: "Colour correction", title: "Blue on blue", note: "A muddy blue frame split into two clear ones: deep backdrop, pale silk.", position: "50% 25%" },
+  { id: "office", group: "Colour correction", title: "Lights on", note: "An underexposed room opened up until the orange chairs and the mural can be seen.", position: "50% 50%" },
+  { id: "table", group: "Colour correction", title: "Dinner in the dark", note: "A very dark frame recovered, with the wood kept warm and the booth kept moody.", position: "50% 55%" },
+  { id: "saris", group: "Colour correction", title: "Depth and silk", note: "The flat haze is gone. Blacks go deep, the marigolds light up and each piece of gold separates from the silk.", position: "50% 40%", project: "soma" },
+  { id: "bridal", group: "Colour correction", title: "Quieter backdrop", note: "The orange drape was fighting the lehenga. Taking it down to brown gives the red back to the dress.", position: "50% 55%" },
+  { id: "temple", group: "Colour correction", title: "Gold out of shadow", note: "Contrast and warmth brought up until every link of the gold can be read.", position: "50% 45%" },
+  { id: "emerald", group: "Colour correction", title: "Green against white", note: "Shirt taken to a clean white, so the emerald is the only strong colour left.", position: "50% 50%" },
+  { id: "pool", group: "Colour correction", title: "Still water", note: "The pool is taken to a deep, even turquoise with the reflection showing in it.", position: "50% 45%" },
 
-  { id: "amaha", group: "Skies and places", title: "The tree had to go", note: "Branches and the building behind are gone, so the brick curve stands against open sky.", position: "50% 55%", project: "am-aha" },
-  { id: "tower", group: "Skies and places", title: "No more wires", note: "Cables removed and a flat sky replaced, with the concrete texture sharpened.", position: "50% 50%", project: "kanuma" },
-  { id: "kanuma", group: "Skies and places", title: "Clean the neighbourhood", note: "The block next door and the overhead lines are taken out. New sky, warmer stone.", position: "50% 55%" },
-  { id: "terracotta", group: "Skies and places", title: "Terracotta at full strength", note: "A deeper sky and richer walls, with the shade under the roof kept dark.", position: "50% 50%", project: "accha-telugu" },
-  { id: "driveway", group: "Skies and places", title: "Blown sky, rebuilt", note: "The camera recorded plain white above the roof. The blue and the cloud are mine.", position: "50% 50%" },
-  { id: "terrace", group: "Skies and places", title: "Evening on the terrace", note: "A white midday sky becomes a soft grey-gold evening and the greens calm down.", position: "50% 50%" },
-  { id: "office", group: "Skies and places", title: "Lights on", note: "An underexposed room opened up until the orange chairs and the mural can be seen.", position: "50% 50%" },
-  { id: "pool", group: "Skies and places", title: "Still water", note: "The pool is taken to a deep, even turquoise with the reflection showing in it.", position: "50% 45%" },
+  { id: "nebula", group: "Background replacement", title: "Pink under the stars", note: "A plain blue backdrop became a violet night sky, and the silk was lifted to match.", position: "50% 30%", project: "soma" },
+  { id: "starlight", group: "Background replacement", title: "Grey wall, violet night", note: "The studio wall is replaced and the pearls are lifted off the black knit.", position: "50% 30%" },
+  { id: "driveway", group: "Background replacement", title: "Blown sky, rebuilt", note: "The camera recorded plain white above the roof. The blue and the cloud are mine.", position: "50% 50%" },
+  { id: "cheers", group: "Background replacement", title: "A sky worth toasting", note: "A flat evening sky swapped for blue and cloud, with the drinks brightened to suit.", position: "60% 50%" },
+  { id: "amaha", group: "Background replacement", title: "The tree had to go", note: "Branches and the building behind are gone, so the brick curve stands against open sky.", position: "50% 55%", project: "am-aha" },
+  { id: "kanuma", group: "Background replacement", title: "Clean the neighbourhood", note: "The block next door and the overhead lines are taken out. New sky, warmer stone.", position: "50% 55%" },
+  { id: "tower", group: "Background replacement", title: "No more wires", note: "Cables removed and a flat sky replaced, with the concrete texture sharpened.", position: "50% 50%", project: "kanuma" },
+  { id: "terrace", group: "Background replacement", title: "Evening on the terrace", note: "A white midday sky becomes a soft grey-gold evening and the greens calm down.", position: "50% 50%" },
 
-  { id: "platter", group: "Food and drink", title: "Light on the plate", note: "Same cloth, same plate. The edges fall away so the eye lands on the food.", position: "50% 50%", project: "shadab" },
-  { id: "table", group: "Food and drink", title: "Dinner in the dark", note: "A very dark frame recovered, with the wood kept warm and the booth kept moody.", position: "50% 55%" },
-  { id: "roti", group: "Food and drink", title: "Heat and char", note: "A pale, washed-out plate given contrast, so the blisters on the bread stand out.", position: "50% 50%" },
-  { id: "sandwich", group: "Food and drink", title: "White means white", note: "A dull grey table cleaned to white without losing the plate’s rim.", position: "50% 50%" },
-  { id: "icedtea", group: "Food and drink", title: "Cut out, still grounded", note: "Studio edges removed and the background cleared, with the glass’s own shadow left in.", position: "50% 55%" },
-  { id: "biryani", group: "Food and drink", title: "Warm the wall", note: "The cold blue wall is turned to blush so it belongs with the copper.", position: "50% 70%", project: "accha-telugu" },
-  { id: "waffles", group: "Food and drink", title: "Proper pink", note: "A dusty backdrop brightened to a clean pink, with the chocolate kept glossy.", position: "50% 50%", project: "cravery" },
-  { id: "thali", group: "Food and drink", title: "Lost in black", note: "The worn table drops away to black and the plate holds all the light.", position: "50% 40%", project: "dravida" },
+  { id: "cookie", group: "Product retouching", title: "Every crumb cleaned", note: "Stains, creases and crumbs removed, the backdrop made one flat pink and the shadow kept.", position: "50% 50%" },
+  { id: "redset", group: "Product retouching", title: "Red velvet, real gold", note: "The cloth goes from brown to true red and the gold turns yellow again.", position: "50% 70%" },
+  { id: "giftbox", group: "Product retouching", title: "Box to clean white", note: "The grey wall and marked cloth go to white, so the pack colours read as printed.", position: "50% 45%" },
+  { id: "nahari", group: "Product retouching", title: "Pack on black", note: "Dust and scuffs cleared from the backdrop and the label brought up sharp.", position: "50% 55%" },
+  { id: "icedtea", group: "Product retouching", title: "Cut out, still grounded", note: "Studio edges removed and the background cleared, with the glass’s own shadow left in.", position: "50% 55%" },
+  { id: "tees", group: "Product retouching", title: "Folded and finished", note: "Lint and the loose side label removed, the cloth smoothed and the colour kept true.", position: "50% 40%" },
+  { id: "sandwich", group: "Product retouching", title: "White means white", note: "A dull grey table cleaned to white without losing the plate’s rim.", position: "50% 50%" },
+
+  { id: "holiday", group: "Composites", title: "Rooftop to seaside", note: "A grey rooftop, rebuilt as a beach. The sea, the clouds and the palm were all added afterwards.", position: "50% 60%" },
+  { id: "beach", group: "Composites", title: "Studio to shoreline", note: "Shot on a plain paper sweep. The sand, the surf and the warmer light came later.", position: "50% 45%" },
+  { id: "mirror", group: "Composites", title: "A sea in the mirror", note: "The mirror caught a dull corner of the studio. Now it holds a sunset.", position: "50% 70%" },
+  { id: "elephant", group: "Composites", title: "The elephant in the room", note: "A round spotlight on a bare wall became a story once the shadow went in.", position: "50% 35%" },
+  { id: "window", group: "Composites", title: "Noon to golden hour", note: "The same window, hours later. A new sky behind the glass and a grade to go with it.", position: "50% 70%", project: "dusk" },
+
+  { id: "platter", title: "Light on the plate", note: "Same cloth, same plate. The edges fall away so the eye lands on the food.", position: "50% 50%", project: "shadab" },
+  { id: "biryani", title: "Warm the wall", note: "The cold blue wall is turned to blush so it belongs with the copper.", position: "50% 70%", project: "accha-telugu" },
+  { id: "waffles", title: "Proper pink", note: "A dusty backdrop brightened to a clean pink, with the chocolate kept glossy.", position: "50% 50%", project: "cravery" },
+  { id: "thali", title: "Lost in black", note: "The worn table drops away to black and the plate holds all the light.", position: "50% 40%", project: "dravida" },
+  { id: "terracotta", title: "Terracotta at full strength", note: "A deeper sky and richer walls, with the shade under the roof kept dark.", position: "50% 50%", project: "accha-telugu" },
 ];
 
 type Sizes = { edit: Shot; raw: Shot };

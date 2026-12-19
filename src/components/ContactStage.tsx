@@ -27,9 +27,9 @@ export default function ContactStage() {
   return (
     <div className="transition-colors duration-700" style={{ backgroundColor: tone.hex, color: tone.on }}>
       <Nav current="/contact" colour={job.colour} />
-      <main id="main" className="gutter grid gap-12 pb-24 pt-32 lg:min-h-svh lg:grid-cols-[7fr_5fr] lg:gap-16 lg:pb-28 lg:pt-36">
+      <main id="main" className="gutter page-top grid gap-12 pb-20 lg:min-h-svh lg:grid-cols-[7fr_5fr] lg:gap-16 lg:pb-32">
         <div className="flex flex-col gap-12">
-          <h1 className="display text-[clamp(3.5rem,9vw,10rem)]">Tell me about the photos</h1>
+          <h1 className="display h-page">Tell me about the photos</h1>
           <div data-intro>
             <p className="mb-4 text-xl">What do you need finished?</p>
             <div role="group" aria-label="Type of work" className="flex flex-wrap gap-2.5">
@@ -39,14 +39,14 @@ export default function ContactStage() {
               ))}
             </div>
           </div>
-          <div data-intro><ContactLinks subject={job.subject} className="space-y-3 text-[clamp(1.5rem,3.1vw,3rem)] leading-tight" />
+          <div data-intro><ContactLinks subject={job.subject} className="text-[clamp(1.5rem,3.1vw,3rem)]" />
             <div className="mt-8 flex flex-wrap gap-2.5">
               <a href={site.resume} target="_blank" rel="noopener" className="border border-transparent px-7 py-4 transition-opacity hover:opacity-85" style={{ backgroundColor: tone.on, color: tone.hex }}>Open my resume</a>
               <a href={site.letter} target="_blank" rel="noopener" className="border border-current px-7 py-4 transition-opacity hover:opacity-85">Experience letter from Pakanati Studios</a>
             </div>
           </div>
           <dl className="mt-auto grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {brief.map(([t, d]) => <div key={t} data-intro><dt className="display text-[1.75rem]">{t}</dt><dd className="mt-1 max-w-[32ch]">{d}</dd></div>)}
+            {brief.map(([t, d]) => <div key={t} data-intro><dt className="display h-item">{t}</dt><dd className="mt-1 max-w-[32ch]">{d}</dd></div>)}
           </dl>
         </div>
         <div data-parallax className="relative min-h-[70svh] overflow-hidden lg:min-h-0">

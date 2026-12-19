@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Animate from "@/components/Animate";
-import DriftColumns from "@/components/DriftColumns";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import PhotoGrid from "@/components/PhotoGrid";
+import SectionHead from "@/components/SectionHead";
 import WorkGrid from "@/components/WorkGrid";
 import { archive } from "@/lib/site";
 
@@ -12,15 +13,15 @@ export default function WorkPage() {
   return (
     <Animate>
       <Nav current="/work" />
-      <main id="main" className="gutter pb-28 pt-28 lg:pt-32">
-        <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
-          <h1 className="display whitespace-nowrap text-[clamp(3.75rem,11.5vw,12.5rem)]">The work</h1>
-          <p data-intro className="max-w-[34ch] text-xl lg:pb-5">Every project is filed under the colour it left behind. Pick one to open the set.</p>
+      <main id="main" className="gutter page-top pb-20 lg:pb-32">
+        <div className="section-head">
+          <h1 className="display h-page whitespace-nowrap">The work</h1>
+          <p data-intro>Every project is filed under the colour it left behind. Pick one to open the set.</p>
         </div>
         <WorkGrid />
-        <section className="pt-28 lg:pt-44">
-          <h2 className="display mb-12 text-[clamp(3rem,8.6vw,9.5rem)] lg:mb-24">More from the folders</h2>
-          <DriftColumns shots={archive} alts={archive.map((_, i) => `Finished photo ${i + 1} of ${archive.length}`)} columns={4} />
+        <section className="pt-20 lg:pt-32">
+          <SectionHead title="More from the folders" />
+          <PhotoGrid shots={archive} alts={archive.map((_, i) => `Finished photo ${i + 1} of ${archive.length}`)} />
         </section>
       </main>
       <Footer />

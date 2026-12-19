@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { posters, valentine } from "@/lib/site";
+import SectionHead from "./SectionHead";
 
 const cards = [posters[3], posters[2], posters[0], valentine[0], posters[7]];
 
@@ -17,12 +18,11 @@ export default function PosterFan() {
   }, { scope: root });
 
   return (
-    <section ref={root} aria-labelledby="fan" className="overflow-hidden bg-camel pb-24 pt-24 text-espresso lg:pb-36 lg:pt-36">
-      <div className="gutter flex flex-wrap items-end justify-between gap-6">
-        <h2 id="fan" className="display max-w-[12ch] text-[clamp(3rem,7.6vw,8rem)]">Posters, posts and loops</h2>
-        <Link href="/design" className="bg-espresso px-7 py-4 text-ivory transition-colors hover:bg-burgundy">See the design work</Link>
-      </div>
-      <div className="relative mx-auto mt-20 [--spread:40%] lg:[--spread:64%] h-[78vw] max-h-[40rem] lg:mt-28 lg:h-[40vw]">
+    <section ref={root} aria-labelledby="fan" className="band overflow-hidden bg-camel text-espresso">
+      <SectionHead id="fan" title="Posters, posts and loops" className="gutter">
+        <div className="whitespace-nowrap"><Link href="/design" className="inline-block bg-espresso text-lg px-7 py-4 text-ivory transition-colors hover:bg-burgundy">See the design work</Link></div>
+      </SectionHead>
+      <div className="relative mx-auto [--spread:40%] lg:[--spread:64%] h-[78vw] max-h-[40rem] lg:h-[40vw]">
         {cards.map((s, i) => {
           const n = i - 2;
           return (

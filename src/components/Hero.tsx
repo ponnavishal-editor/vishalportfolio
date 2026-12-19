@@ -51,8 +51,8 @@ export default function Hero() {
           </button>
         </div>
         <ul data-intro aria-label="What I do" className="grid grid-cols-2 gap-x-6 gap-y-0.5 max-lg:text-base lg:whitespace-nowrap lg:text-base max-sm:gap-x-3 max-sm:text-[.88rem] lg:grid-cols-[auto_auto] lg:max-xl:hidden">{site.services.map((s) => <li key={s}>{s}</li>)}</ul>
-        <p data-intro className="firm flex flex-wrap gap-x-8 gap-y-1 text-[1.2rem] max-sm:justify-between max-sm:gap-x-3 max-sm:text-[1.05rem] lg:flex-col lg:items-start lg:text-[1.15rem]">
-          <a href={site.phoneHref} className="underlink">{site.phone}</a>
+        <p data-intro className="firm flex flex-wrap gap-x-8 gap-y-2.5 text-[1.2rem] max-sm:text-[1.05rem] lg:flex-col lg:items-start lg:text-[1.15rem]">
+          <a href={site.phoneHref} className="underlink">{site.phone}</a>{" "}
           <a href={`mailto:${site.email}`} className="underlink">{site.email}</a>
         </p>
         <Link data-intro href="/work" className="shrink-0 bg-ivory px-7 py-3.5 text-center text-espresso transition-colors hover:bg-camel max-lg:py-3">See the work</Link>

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { recolour } from "@/lib/site";
+import SectionHead from "./SectionHead";
 
 /** One shoot, four product colours. Choosing a swatch recolours the skirt and the whole section. */
 export default function Recolour() {
@@ -9,11 +10,10 @@ export default function Recolour() {
   const { frames, colours } = recolour, c = colours[active];
 
   return (
-    <section className="gutter py-28 transition-colors duration-700 lg:py-40" style={{ backgroundColor: `#${c.hex}`, color: c.on }}>
-      <div className="mb-12 grid gap-8 lg:mb-16 lg:grid-cols-[7fr_5fr] lg:items-end">
-        <h2 className="display text-[clamp(3rem,8vw,9rem)]">One shoot, every colour</h2>
-        <p data-rise className="max-w-[40ch] text-xl">The same three photos, matched to four exact colour codes. Pick one and the whole set changes.</p>
-      </div>
+    <section className="gutter band transition-colors duration-700" style={{ backgroundColor: `#${c.hex}`, color: c.on }}>
+      <SectionHead title="One shoot, every colour">
+        <p data-rise>The same three photos, matched to four exact colour codes. Pick one and the whole set changes.</p>
+      </SectionHead>
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Choose a product colour">
         {colours.map((k, i) => (
           <button key={k.hex} type="button" aria-pressed={i === active} onClick={() => setActive(i)} className="cursor-pointer border border-current p-1.5 text-left outline-current aria-pressed:outline aria-pressed:outline-2">

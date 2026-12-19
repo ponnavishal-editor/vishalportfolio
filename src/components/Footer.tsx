@@ -24,9 +24,9 @@ export default function Footer() {
         {colours.map((c, i) => <span key={c} data-bar className="flex-1" style={{ backgroundColor: palette[c].hex, height: `${heights[i]}%` }} />)}
       </div>
       <div className="gutter grid gap-14 pb-10 pt-14 lg:grid-cols-[7fr_5fr] lg:pb-12 lg:pt-20">
-        <Link href="/contact" className="display max-w-[10ch] text-[clamp(3rem,8.4vw,8.75rem)]">Send me your raw files</Link>
+        <Link href="/contact" className="display h-section max-w-[10ch]">Send me your raw files</Link>
         <div data-rise className="flex flex-col justify-between gap-12">
-          <ContactLinks className="space-y-2 text-[clamp(1.35rem,2.2vw,2rem)]" />
+          <ContactLinks className="text-[clamp(1.35rem,2.2vw,2rem)]" />
           <div className="grid grid-cols-2 gap-8">
             <ul className="space-y-1.5">
               {[["/work", "Work"], ["/retouching", "Retouching"], ["/design", "Design"], ["/contact", "Contact"]].map(([h, l]) => <li key={h}><Link href={h} className="navlink">{l}</Link></li>)}

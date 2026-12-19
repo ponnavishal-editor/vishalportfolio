@@ -66,7 +66,7 @@ export default function PageCurtain() {
     <div ref={root} aria-hidden className="pointer-events-none fixed inset-0 z-[80]">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full"><path /></svg>
       <div className="gutter absolute inset-0 grid place-items-center overflow-hidden">
-        <div className="overflow-hidden"><span className="display block px-[.15em] pb-[.5em] pt-[.25em] text-center text-[clamp(3.25rem,10vw,10rem)]" style={{ visibility: "hidden" }} /></div>
+        <div className="overflow-hidden"><span className="display block px-[.15em] pb-[.5em] pt-[.25em] text-center h-page" style={{ visibility: "hidden" }} /></div>
       </div>
     </div>
   );
