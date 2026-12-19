@@ -6,7 +6,7 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { heroPhoto as me, heroWork as work, site } from "@/lib/site";
 import Nav from "./Nav";
 
-/** Vishal's collage fills the screen, with a row of work moving past below it, above the title. */
+/** The studio desk fills the screen, with a row of work moving past below it, above the title. */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(true);
@@ -22,9 +22,9 @@ export default function Hero() {
     <header ref={root} data-paused={!playing} className="sticky top-0 flex h-svh min-h-[36rem] flex-col overflow-hidden bg-espresso text-ivory">
       <Nav clear colour="ivory" />
 
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#d9cabb]">
-        <div data-stage className="absolute inset-0 max-lg:portrait:top-[3.9rem]">
-          <Image data-me src={me.src} alt={me.alt} fill preload sizes="(orientation: portrait) 125svh, 100vw" quality={75} className="origin-top object-cover object-top" />
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#17120f]">
+        <div data-stage className="absolute inset-0">
+          <Image data-me src={me.src} alt={me.alt} fill preload sizes="(orientation: portrait) 125svh, 100vw" quality={75} className="object-cover object-[50%_80%] max-lg:portrait:object-[8%_50%]" />
         </div>
       </div>
 

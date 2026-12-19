@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const pages: [string, string, Colour][] = [["/work", "Work", "navy"], ["/retouching", "Retouching", "burgundy"], ["/design", "Design", "camel"], ["/contact", "Contact", "forest"]];
 
-/** Slides away as you read down and returns when you scroll up. `clear` lets the hero show through at the top, with dark lettering for its light picture. */
+/** Slides away as you read down and returns when you scroll up. `clear` lets the hero show through at the top. */
 export default function Nav({ current, colour = "ivory", clear = false }: { current?: string; colour?: Colour; clear?: boolean }) {
   const [hidden, setHidden] = useState(false);
   const [top, setTop] = useState(true);
@@ -48,7 +48,7 @@ export default function Nav({ current, colour = "ivory", clear = false }: { curr
   return (
     <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50">
       <div className="gutter relative z-10 flex items-center justify-between py-4 transition-[translate,background-color,color] duration-500"
-        style={{ translate: hidden && !open ? "0 -101%" : "0 0", backgroundColor: see ? "transparent" : tone.hex, color: see ? palette.ivory.on : tone.on }}>
+        style={{ translate: hidden && !open ? "0 -101%" : "0 0", backgroundColor: see ? "transparent" : tone.hex, color: see ? palette.ivory.hex : tone.on }}>
         <Link href="/" className="display text-[1.9rem] leading-none">{site.name}</Link>
         <ul className="flex items-baseline gap-9 max-md:hidden">
           {pages.map(([href, label]) => <li key={href}><Link href={href} aria-current={current === href ? "page" : undefined} className="navlink">{label}</Link></li>)}
