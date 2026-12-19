@@ -30,8 +30,8 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8">
             <ul className="space-y-1.5">
               {[["/work", "Work"], ["/retouching", "Retouching"], ["/design", "Design"], ["/contact", "Contact"]].map(([h, l]) => <li key={h}><Link href={h} className="navlink">{l}</Link></li>)}
-              <li><a href={site.resume} target="_blank" rel="noopener" className="navlink">Resume</a></li>
-              <li><a href={site.letter} target="_blank" rel="noopener" className="navlink">Experience letter</a></li>
+              <li><Link href="/resume" className="navlink">Resume</Link></li>
+              <li><Link href="/resume#pakanati-letter" className="navlink">Experience letters</Link></li>
             </ul>
             <ul className="space-y-1.5">
               {projects.slice(0, 4).map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`} className="navlink">{p.title}</Link></li>)}

@@ -12,7 +12,6 @@ export const site = {
   phone: "70756 28701",
   phoneHref: "tel:+917075628701",
   resume: "/Ponna_Vishal_Resume.pdf", // file in public
-  letter: "/Pakanati_Studios_Experience_Letter.jpg", // file in public
   linkedin: "", // full URL
   instagram: "", // full URL
   behance: "", // full URL

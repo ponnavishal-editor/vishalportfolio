@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { palette, type Colour } from "@/lib/palette";
-import { posters, projects, site } from "@/lib/site";
+import { posters, projects } from "@/lib/site";
 import ContactLinks from "./ContactLinks";
 import Nav from "./Nav";
 
@@ -41,8 +42,8 @@ export default function ContactStage() {
           </div>
           <div data-intro><ContactLinks subject={job.subject} className="text-[clamp(1.5rem,3.1vw,3rem)]" />
             <div className="mt-8 flex flex-wrap gap-2.5">
-              <a href={site.resume} target="_blank" rel="noopener" className="border border-transparent px-7 py-4 transition-opacity hover:opacity-85" style={{ backgroundColor: tone.on, color: tone.hex }}>Open my resume</a>
-              <a href={site.letter} target="_blank" rel="noopener" className="border border-current px-7 py-4 transition-opacity hover:opacity-85">Experience letter from Pakanati Studios</a>
+              <Link href="/resume" className="border border-transparent px-7 py-4 transition-opacity hover:opacity-85" style={{ backgroundColor: tone.on, color: tone.hex }}>Open my resume</Link>
+              <Link href="/resume#pakanati-letter" className="border border-current px-7 py-4 transition-opacity hover:opacity-85">See my experience letters</Link>
             </div>
           </div>
           <dl className="mt-auto grid gap-x-10 gap-y-6 sm:grid-cols-2">

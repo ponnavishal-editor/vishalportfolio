@@ -5,7 +5,7 @@ import { gsap, MOTION_OK } from "@/lib/gsap";
 import { palette, type Colour } from "@/lib/palette";
 import { projects, site } from "@/lib/site";
 
-const pages: Record<string, [string, Colour]> = { "/": [site.name, "oxblood"], "/work": ["Work", "navy"], "/retouching": ["Retouching", "charcoal"], "/design": ["Design", "camel"], "/contact": ["Contact", "forest"] };
+const pages: Record<string, [string, Colour]> = { "/": [site.name, "oxblood"], "/work": ["Work", "navy"], "/retouching": ["Retouching", "charcoal"], "/design": ["Design", "camel"], "/contact": ["Contact", "forest"], "/resume": ["Resume", "slate"] };
 const pageFor = (path: string): [string, Colour] => {
   const p = projects.find((q) => path === `/work/${q.slug}`);
   return p ? [p.title, p.colour] : pages[path] ?? [site.name, "oxblood"];
@@ -39,7 +39,7 @@ export default function PageCurtain() {
 
     const click = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.("a");
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin) return;
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
       if (a.pathname === location.pathname || !matchMedia(MOTION_OK).matches) return;
       e.preventDefault();
       e.stopPropagation();
@@ -52,7 +52,7 @@ export default function PageCurtain() {
       name.textContent = title;
       name.style.color = palette[colour].on;
       Object.assign(sheet, { edge: 100, bend: 0 });
-      gsap.timeline({ onUpdate: () => draw(100), onComplete: () => { if (location.pathname !== from) return open(); router.push(a.pathname); rescue = setTimeout(open, 4000); } })
+      gsap.timeline({ onUpdate: () => draw(100), onComplete: () => { if (location.pathname !== from) return open(); router.push(a.pathname + a.hash); rescue = setTimeout(open, 4000); } })
         .to(sheet, { edge: 0, duration: 0.8, ease: "power4.inOut" }, 0)
         .to(sheet, { bend: -16, duration: 0.4, ease: "power2.in" }, 0)
         .to(sheet, { bend: 0, duration: 0.4, ease: "power2.out" }, 0.4)

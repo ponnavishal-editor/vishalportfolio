@@ -52,7 +52,7 @@ export default function Nav({ current, colour = "ivory", clear = false }: { curr
         <Link href="/" className="display text-[1.9rem] leading-none">{site.name}</Link>
         <ul className="flex items-baseline gap-9 max-md:hidden">
           {pages.map(([href, label]) => <li key={href}><Link href={href} aria-current={current === href ? "page" : undefined} className="navlink">{label}</Link></li>)}
-          <li><a href={site.resume} target="_blank" rel="noopener" className="navlink">Resume</a></li>
+          <li><Link href="/resume" aria-current={current === "/resume" ? "page" : undefined} className="navlink">Resume</Link></li>
         </ul>
         <button ref={button} type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)} className="-mr-2 cursor-pointer px-2 py-2 md:hidden">{open ? "Close" : "Menu"}</button>
       </div>
@@ -63,7 +63,7 @@ export default function Nav({ current, colour = "ivory", clear = false }: { curr
               <Link href={href} onClick={() => setOpen(false)} aria-current={current === href ? "page" : undefined} style={swatch(c)} className="display gutter flex h-full items-end pb-9 text-[3.25rem]">{label}</Link>
             </li>
           ))}
-          <li className="flex-1"><a href={site.resume} target="_blank" rel="noopener" onClick={() => setOpen(false)} style={swatch("slate")} className="display gutter flex h-full items-end pb-9 text-[3.25rem]">Resume</a></li>
+          <li className="flex-1"><Link href="/resume" onClick={() => setOpen(false)} aria-current={current === "/resume" ? "page" : undefined} style={swatch("slate")} className="display gutter flex h-full items-end pb-9 text-[3.25rem]">Resume</Link></li>
         </ul>
       </div>
     </nav>
