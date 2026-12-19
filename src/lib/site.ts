@@ -8,7 +8,7 @@ export const site = {
   name: "Vishal",
   role: "Photo editor and graphic designer",
   services: ["Photo retouching", "Backdrops and composites", "Product colour matching", "Posters and social posts"],
-  email: "ponnafunny@gmail.com",
+  email: "ponnavishal@gmail.com",
   phone: "70756 28701",
   phoneHref: "tel:+917075628701",
   resume: "/Ponna_Vishal_Resume.pdf", // file in public
