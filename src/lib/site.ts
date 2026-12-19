@@ -29,12 +29,12 @@ export const tools = [
 
 export type Shot = { src: string; width: number; height: number };
 export type Category = "Food" | "Jewellery" | "Fashion";
-export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[] };
+export type Project = { slug: string; title: string; category: Category; colour: Colour; kind: string; year: string; summary: string; cover: Shot; shots: Shot[]; client: string; software: string; role: string };
 
 const shots = manifest as unknown as Record<string, Shot[]>;
 
 /** One entry per brand page. `cover` is the index of the image used on cards. */
-const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
+const list: (Omit<Project, "shots" | "cover" | "client" | "software" | "role"> & { cover?: number })[] = [
   { slug: "soma", title: "Soma Jewellery", category: "Jewellery", colour: "burgundy", kind: "Jewellery and bridal retouching", year: "2025 to 2026", summary: "Temple gold, emeralds and diamonds, from marigold sets to quiet portraits. Backdrops stay low so the jewellery comes forward." },
   { slug: "mars-and-venus", title: "Mars & Venus", category: "Jewellery", colour: "slate", kind: "Product and campaign retouching", year: "2025", summary: "Gold on stone, crystal and moving water. Reflections cleaned, metal kept warm, skin left looking like skin." },
   { slug: "hanok", title: "Hanok", category: "Food", colour: "oxblood", kind: "Food retouching", year: "2025 to 2026", summary: "Ramen, sushi and a full Christmas menu. The festive set is matched frame by frame to one red." },
@@ -58,7 +58,14 @@ const list: (Omit<Project, "shots" | "cover"> & { cover?: number })[] = [
   { slug: "studio-portraits", title: "Studio Portraits", category: "Fashion", colour: "charcoal", kind: "Portrait retouching and backdrops", year: "2026", summary: "Paint bursts, playing cards and falling banknotes. Every portrait gets a scene of its own." },
 ];
 
-export const projects: Project[] = list.map((p) => ({ ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0] }));
+/** Projects where the posts, key visuals or backdrops were designed as well as retouched. */
+const designed = ["shadab", "ishtaa", "dusk", "studio-portraits", "modern-muse"];
+export const projects: Project[] = list.map((p) => ({
+  ...p, shots: shots[p.slug], cover: shots[p.slug][p.cover ?? 0],
+  client: p.title,
+  software: designed.includes(p.slug) ? "Photoshop, Illustrator, Canva" : "Photoshop, Lightroom",
+  role: designed.includes(p.slug) ? "Photo retoucher and graphic designer" : "Photo retoucher",
+}));
 export const posters = shots.posters;
 const more = (manifest as unknown as { designs: Record<string, Shot> }).designs;
 /** The wall on the design page. This order makes its four columns end level, so recheck the ends after changing it. */
@@ -136,8 +143,8 @@ export const pairs: Pair[] = [
 
   { id: "cookie", group: "Product retouching", title: "Every crumb cleaned", note: "Stains, creases and crumbs removed, the backdrop made one flat pink and the shadow kept.", position: "50% 50%" },
   { id: "redset", group: "Product retouching", title: "Red velvet, real gold", note: "The cloth goes from brown to true red and the gold turns yellow again.", position: "50% 70%" },
-  { id: "giftbox", group: "Product retouching", title: "Box to clean white", note: "The grey wall and marked cloth go to white, so the pack colours read as printed.", position: "50% 45%" },
-  { id: "nahari", group: "Product retouching", title: "Pack on black", note: "Dust and scuffs cleared from the backdrop and the label brought up sharp.", position: "50% 55%" },
+  { id: "giftbox", group: "Product retouching", title: "Box to clean white", note: "The grey wall and marked cloth go to white, so the pack colours read as printed.", position: "50% 45%", project: "shadab" },
+  { id: "nahari", group: "Product retouching", title: "Pack on black", note: "Dust and scuffs cleared from the backdrop and the label brought up sharp.", position: "50% 55%", project: "shadab" },
   { id: "icedtea", group: "Product retouching", title: "Cut out, still grounded", note: "Studio edges removed and the background cleared, with the glass’s own shadow left in.", position: "50% 55%" },
   { id: "tees", group: "Product retouching", title: "Folded and finished", note: "Lint and the loose side label removed, the cloth smoothed and the colour kept true.", position: "50% 40%" },
   { id: "sandwich", group: "Product retouching", title: "White means white", note: "A dull grey table cleaned to white without losing the plate’s rim.", position: "50% 50%" },
@@ -150,6 +157,68 @@ export const pairs: Pair[] = [
 
   { id: "linen", title: "Dark table, soft linen", note: "The wooden table and black backdrop became pink linen. Candles were added and the side bowl swapped.", position: "50% 45%", project: "shadab" },
   { id: "serving", title: "A lighter table", note: "Pale cloth replaces the dark wood, and the haleem gets a fresh topping.", position: "60% 40%", project: "shadab" },
+  { id: "purple", title: "Purple silk, richer gold", note: "Flat colour pulled apart so the silk, the gold and the carved door each read on their own.", position: "50% 50%", project: "soma" },
+  { id: "yellow", title: "Light on the lamp", note: "The saree and the flames lifted, with the carved backdrop held darker so she stays in front.", position: "50% 50%", project: "soma" },
+  { id: "orange", title: "Orange without the haze", note: "The silk cleaned to a true orange and the temple gold given back its shine.", position: "50% 50%", project: "soma" },
+  { id: "earrings", title: "Stones that show colour", note: "A dull stand and flat stones opened up, so the pink, green and pearls separate.", position: "50% 50%", project: "soma" },
+  { id: "dining", title: "A warmer room", note: "A flat, dull room warmed until the pink wall, red booth and wood all come forward.", position: "50% 50%", project: "accha-telugu" },
+  { id: "riverside", title: "Haze cleared", note: "A grey afternoon taken to blue sky and water, with the terrace table lifted.", position: "50% 50%", project: "accha-telugu" },
+  { id: "lights", title: "Lotus lights, switched on", note: "A dark hall opened up so the lotus lamps glow gold against the ceiling.", position: "50% 50%", project: "accha-telugu" },
+  { id: "daylight", title: "Hard sun, even floor", note: "Burnt window light and deep shadows balanced so the whole hall can be read.", position: "50% 50%", project: "accha-telugu" },
+  { id: "salad", title: "Dusty to clean pink", note: "The mauve backdrop cleaned to pink and the leaves taken back to fresh green.", position: "50% 50%", project: "hanok" },
+  { id: "sushi", title: "Cream, not beige", note: "A dull backdrop cleaned to a soft cream while the black plate keeps its depth.", position: "50% 50%", project: "hanok" },
+  { id: "bowl", title: "Green that pops", note: "A pale green backdrop pushed to a clear, bright green with the broth colour matched to it.", position: "50% 50%", project: "hanok" },
+  { id: "chopsticks", title: "Warm light on the mat", note: "A dim, flat frame lifted so the wood, the bamboo mat and the roll show their colour.", position: "50% 50%", project: "hanok" },
+  { id: "burger", title: "Grey table to white", note: "The cool grey backdrop and table cleaned to white, with the bun and fries warmed.", position: "50% 50%", project: "cravery" },
+  { id: "toast", title: "Clean white, bright plate", note: "The lilac cast removed from the table so the sandwich and chips look freshly made.", position: "50% 50%", project: "cravery" },
+  { id: "dal", title: "Cold wall, warm curry", note: "The green-grey wall brightened and the curry brought back to its orange.", position: "50% 50%", project: "cravery" },
+  { id: "club", title: "Lilac table to white", note: "The lilac-grey table cleaned to white and the sandwich warmed to golden.", position: "50% 50%", project: "cravery" },
+  { id: "flag", title: "Grey cast removed", note: "A grey cast taken off the table and plate, with the bun and fries brought back to gold.", position: "50% 50%", project: "cravery" },
+  { id: "hibiscus", title: "Only the drink in colour", note: "The grey wall and table cleaned to white, so the deep red drink is the one colour left.", position: "50% 50%", project: "cravery" },
+  { id: "stack", title: "Cool grey to clean white", note: "A cool grey backdrop cleaned to white, with the burger and chips warmed.", position: "50% 50%", project: "cravery" },
+  { id: "melt", title: "Warmer paper, brighter chips", note: "A flat frame lifted: warmer paper, clearer newsprint and brighter chips.", position: "50% 50%", project: "cravery" },
+  { id: "wings", title: "Glaze on the wings", note: "A dull frame lifted so the glaze on the wings and the sauce show their colour.", position: "50% 50%", project: "cravery" },
+  { id: "stool", title: "Richer, warmer frame", note: "A grey-green frame made richer, with the wings and the paper warmed.", position: "50% 50%", project: "cravery" },
+  { id: "smash", title: "Pink cleaned, burger brighter", note: "The pink backdrop cleaned and the burger and chips brightened.", position: "50% 50%", project: "cravery" },
+  { id: "hall", title: "The hall, warmed", note: "A dull dining hall warmed and opened up so the pink wall and the booths read.", position: "50% 50%", project: "accha-telugu" },
+  { id: "flatlay", title: "A dark table, lifted", note: "A dark table lifted, with the colour of every dish and the runner brought out.", position: "50% 50%", project: "accha-telugu" },
+  { id: "sunset", title: "The cocktail glows", note: "A flat frame given warmth and depth, so the two-tone cocktail glows.", position: "50% 50%", project: "accha-telugu" },
+  { id: "martini", title: "Berries and red cloth", note: "Muddy tones cleaned so the berries and the red cloth show their colour.", position: "50% 50%", project: "accha-telugu" },
+  { id: "sconce", title: "Wall lights, not burnt out", note: "Wall lights and the glow along the booth opened up without burning out.", position: "50% 50%", project: "accha-telugu" },
+  { id: "tray", title: "Warm wood, glazed dish", note: "Warm wood and the glaze on the dish lifted, with the drink kept dark.", position: "50% 50%", project: "accha-telugu" },
+  { id: "chilli", title: "Reds that read", note: "A dull dish and its printed backdrop lifted so the reds and the dish show colour.", position: "50% 50%", project: "shadab" },
+  { id: "dum", title: "Dum biryani, enriched", note: "The dum biryani and the red cloth enriched, with the brass kept warm.", position: "50% 50%", project: "shadab" },
+  { id: "pulao", title: "Pulao on a cleaner red", note: "The pulao and the lime brightened on a cleaner red table.", position: "50% 50%", project: "shadab" },
+  { id: "kebab", title: "Skewers and sauces", note: "The skewer plate cleaned and the sauces given their colour back.", position: "50% 50%", project: "shadab" },
+  { id: "tubs", title: "Out of the dark", note: "The haleem tubs and the flatbread lifted out of the dark backdrop.", position: "50% 50%", project: "shadab" },
+  { id: "soup", title: "A bowl back in colour", note: "A dark, flat bowl brought back to colour, with the broth and the herbs lifted.", position: "50% 50%", project: "hanok" },
+  { id: "curryred", title: "Curry on festive red", note: "The curry and the red backdrop made richer, with the festive props kept warm.", position: "50% 50%", project: "hanok" },
+  { id: "chai", title: "Warm light on the glass", note: "Warm light lifted on the glass and on the black stone behind it.", position: "50% 50%", project: "hanok" },
+  { id: "gratin", title: "Golden crust", note: "The red backdrop and the golden crust given more depth.", position: "50% 50%", project: "hanok" },
+  { id: "bow", title: "Deeper red, lifted toast", note: "The red backdrop deepened and the toast lifted, with the bow kept white.", position: "50% 50%", project: "hanok" },
+  { id: "sushiboat", title: "Dim to warm", note: "The wood, the rolls and the sauces lifted in a dim frame.", position: "50% 50%", project: "hanok" },
+  { id: "tshirts", title: "Every print reads", note: "A flat white table cleaned and the shirt colours lifted so every print reads.", position: "50% 50%", project: "modern-muse" },
+  { id: "sitting", title: "Soft cream backdrop", note: "The studio backdrop cleaned to a soft cream and the skin tone evened.", position: "50% 50%", project: "modern-muse" },
+  { id: "stool2", title: "The print on the back", note: "A dull backdrop cleaned and the print on the back brought out.", position: "50% 50%", project: "modern-muse" },
+  { id: "speaker", title: "Hoodie detail", note: "The grey backdrop cleaned and the hoodie’s print and detail lifted.", position: "50% 50%", project: "modern-muse" },
+  { id: "shades", title: "Lilac vest, clean cream", note: "The backdrop cleaned to a soft cream and the lilac vest lifted.", position: "50% 50%", project: "modern-muse" },
+  { id: "denim", title: "Denim and grey tee", note: "The backdrop lightened and the denim and the grey tee given more contrast.", position: "50% 50%", project: "modern-muse" },
+  { id: "cones", title: "Gold and churros", note: "Dull wood warmed and the gold, the cone and the churros lifted.", position: "50% 50%", project: "am-aha" },
+  { id: "leaf", title: "Leaf and teal booth", note: "A flat, dull frame lifted so the banana leaf and the teal booth show their colour.", position: "50% 50%", project: "am-aha" },
+  { id: "banquet", title: "The whole table", note: "A dark table lifted so every dish and the tiles behind it can be read.", position: "50% 50%", project: "am-aha" },
+  { id: "prawns", title: "Prawns on a richer table", note: "The prawns and the plate lifted on a darker, richer table.", position: "50% 50%", project: "am-aha" },
+  { id: "wall", title: "The wall of photographs", note: "A dim wall lifted so the framed photographs and the warm light show.", position: "50% 50%", project: "am-aha" },
+  { id: "coolers", title: "Coolers and coconut", note: "The coolers and the coconut lifted, with the teal booth kept deep.", position: "50% 50%", project: "am-aha" },
+  { id: "wrap", title: "Leaf-wrapped, warmed", note: "The leaf-wrapped plate warmed and the wood lifted.", position: "50% 50%", project: "am-aha" },
+  { id: "patra", title: "Leaf and steel", note: "The leaf and the steel plates brightened on a richer brown table.", position: "50% 50%", project: "am-aha" },
+  { id: "kparfait", title: "Parfait, brightened", note: "A flat frame lifted, with the table cleaned and the glass brightened.", position: "50% 50%", project: "kiplings" },
+  { id: "ktea", title: "A cleaner white table", note: "The table cleaned to a soft white and the cup brightened.", position: "50% 50%", project: "kiplings" },
+  { id: "klavender", title: "Pistachio and lavender", note: "The table and the cup cleaned, with the pistachio and lavender lifted.", position: "50% 50%", project: "kiplings" },
+  { id: "kcoffee", title: "Deeper iced coffee", note: "The stone table brightened and the iced coffee given deeper contrast.", position: "50% 50%", project: "kiplings" },
+  { id: "kbenedict", title: "Sauce, bun and salad", note: "A dull table cleaned and the sauce, the bun and the salad brought up.", position: "50% 50%", project: "kiplings" },
+  { id: "kcroissant", title: "Pastry, warmed", note: "The plate and the table cleaned and the pastry warmed.", position: "50% 50%", project: "kiplings" },
+  { id: "klatte", title: "Foam against the dark", note: "The warm tray and the foam lifted against a darker background.", position: "50% 50%", project: "kiplings" },
+  { id: "ktonic", title: "Ice and wood, lifted", note: "The glass, the ice and the wooden stand lifted on a cleaner table.", position: "50% 50%", project: "kiplings" },
   { id: "biryani", title: "Warm the wall", note: "The cold blue wall is turned to blush so it belongs with the copper.", position: "50% 70%", project: "accha-telugu" },
   { id: "waffles", title: "Proper pink", note: "A dusty backdrop brightened to a clean pink, with the chocolate kept glossy.", position: "50% 50%", project: "cravery" },
   { id: "thali", title: "Lost in black", note: "The worn table drops away to black and the plate holds all the light.", position: "50% 40%", project: "dravida" },

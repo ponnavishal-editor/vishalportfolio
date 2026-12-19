@@ -35,11 +35,14 @@ function arrange(shots: Shot[]): Tile[] {
   return tiles;
 }
 
-/** A gallery where every photo has the same proportions and every row lines up. */
-export default function PhotoGrid({ shots, alts }: { shots: Shot[]; alts: string[] }) {
-  // Sets shot straight from the camera stay 2:3. Sets with social posts or squares use 4:5, so nothing is cut at the sides.
+/** Sets shot straight from the camera stay 2:3. Sets with social posts or squares use 4:5, so nothing is cut at the sides. */
+export function shapeFor(shots: Shot[]) {
   const upright = shots.filter((s) => s.width <= s.height * 1.15), broad = upright.filter((s) => s.width > s.height * 0.72);
-  const shape = broad.length > upright.length * 0.15 ? 1.25 : 1.5;
+  return broad.length > upright.length * 0.15 ? 1.25 : 1.5;
+}
+
+/** A gallery where every photo has the same proportions and every row lines up. */
+export default function PhotoGrid({ shots, alts, shape = shapeFor(shots) }: { shots: Shot[]; alts: string[]; shape?: number }) {
   return (
     <div className="photo-grid-box">
       <div className="photo-grid" style={{ "--shape": shape } as React.CSSProperties}>

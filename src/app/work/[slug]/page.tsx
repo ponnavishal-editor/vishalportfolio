@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import Animate from "@/components/Animate";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import PhotoGrid from "@/components/PhotoGrid";
 import Reframed from "@/components/Reframed";
 import SectionHead from "@/components/SectionHead";
 import Slider from "@/components/Slider";
 import { swatch } from "@/lib/palette";
+import Gallery from "@/components/Gallery";
 import { pairs, projects, reframed } from "@/lib/site";
 
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -45,15 +45,20 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
         </header>
         <main id="main" className="gutter band overflow-clip">
-          <PhotoGrid shots={rest} alts={rest.map((_, n) => `${p.title}, image ${n + 2} of ${p.shots.length}`)} />
+          <dl aria-label="Project details" className="mb-14 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-current/30 pt-7 lg:mb-20 lg:grid-cols-5">
+            {([["Client", p.client], ["Year", p.year], ["Category", p.category], ["Software", p.software], ["My role", p.role]] as const).map(([t, d]) => (
+              <div key={t} data-intro><dt className="opacity-70">{t}</dt><dd className="mt-1 text-xl">{d}</dd></div>
+            ))}
+          </dl>
+          <Gallery shots={rest} alts={rest.map((_, n) => `${p.title}, image ${n + 2} of ${p.shots.length}`)} first={rest.length > 18 ? 15 : rest.length} total={p.shots.length} />
           {before.length + rebuilt.length > 0 && (
             <section className="pt-20 lg:pt-32">
               <SectionHead title="Before the edit" />
               {before.length > 0 && (
-                <div className={`grid gap-x-6 gap-y-14 ${before.length > 1 ? "lg:grid-cols-2" : ""}`}>
+                <div className={`grid gap-x-6 gap-y-14 ${before.length >= 9 && before.length % 3 === 0 ? "lg:grid-cols-3" : before.length > 1 ? "lg:grid-cols-2" : ""}`}>
                   {before.map((q) => (
                     <div key={q.id}>
-                      <Slider pair={q} className="h-[65svh] lg:h-[82svh]" sizes={before.length > 1 ? "(min-width:1024px) 50vw, 100vw" : "100vw"} />
+                      <Slider pair={q} className="aspect-[4/5]" sizes={before.length >= 9 ? "(min-width:1024px) 34vw, 100vw" : before.length > 1 ? "(min-width:1024px) 50vw, 100vw" : "100vw"} />
                       <p className="mt-4 max-w-[52ch]">{q.note}</p>
                     </div>
                   ))}
