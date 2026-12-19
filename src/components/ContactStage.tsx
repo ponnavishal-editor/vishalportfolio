@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { palette, type Colour } from "@/lib/palette";
-import { posters, projects } from "@/lib/site";
+import { posters, projects, site } from "@/lib/site";
 import ContactLinks from "./ContactLinks";
 import Nav from "./Nav";
 
@@ -39,7 +39,12 @@ export default function ContactStage() {
               ))}
             </div>
           </div>
-          <div data-intro><ContactLinks subject={job.subject} className="space-y-3 text-[clamp(1.5rem,3.1vw,3rem)] leading-tight" /></div>
+          <div data-intro><ContactLinks subject={job.subject} className="space-y-3 text-[clamp(1.5rem,3.1vw,3rem)] leading-tight" />
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <a href={site.resume} target="_blank" rel="noopener" className="border border-transparent px-7 py-4 transition-opacity hover:opacity-85" style={{ backgroundColor: tone.on, color: tone.hex }}>Open my resume</a>
+              <a href={site.letter} target="_blank" rel="noopener" className="border border-current px-7 py-4 transition-opacity hover:opacity-85">Experience letter from Pakanati Studios</a>
+            </div>
+          </div>
           <dl className="mt-auto grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {brief.map(([t, d]) => <div key={t} data-intro><dt className="display text-[1.75rem]">{t}</dt><dd className="mt-1 max-w-[32ch]">{d}</dd></div>)}
           </dl>
